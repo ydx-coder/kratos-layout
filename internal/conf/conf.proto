@@ -25,7 +25,25 @@ message Server {
   GRPC grpc = 2;
 }
 
+enum RunMode {
+  // 开发模式
+  DEV = 0;
+  // 生产模式
+  PROD = 1;
+}
+
+enum MigrateMode {
+  // 不允许修改表
+  DISABLED = 0;
+  // 只允许追加字段
+  APPEND_ONLY = 1; 
+  // 允许修改+删除
+  UNLIMITED = 2;
+}
+
 message Data {
+  // 运行模式
+  RunMode run_mode = 1;
   message Database {
     string driver = 1;
     string source = 2;
@@ -36,6 +54,18 @@ message Data {
     google.protobuf.Duration read_timeout = 3;
     google.protobuf.Duration write_timeout = 4;
   }
-  Database database = 1;
-  Redis redis = 2;
+  Database database = 2;
+  Redis redis = 3;
+  // 是否开启多租户
+  bool tenant_enabled = 4;
+  // 低代码配置
+  message DjConfig {
+    // 指定分页size最大值
+    uint64 max_page_size = 1;
+    // 默认不返回fields,必须明确指定fields才会返回,不支持*
+    bool specific_fields_required = 2;
+    // migrate_mode
+    MigrateMode migrate_mode = 3;
+  }
+  DjConfig dj_config = 5;
 }

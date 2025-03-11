@@ -24,7 +24,9 @@ import (
 
 // wireApp init kratos application.
 func wireApp(confServer *conf.Server, confData *conf.Data, logger log.Logger) (*kratos.App, func(), error) {
-	dataData, cleanup, err := data.NewData(confData, logger)
+	driver := data.NewDriver(confData, logger)
+	client := data.NewEntClient(driver, confData)
+	dataData, cleanup, err := data.NewData(client, logger)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -33,7 +35,9 @@ func wireApp(confServer *conf.Server, confData *conf.Data, logger log.Logger) (*
 	greeterService := service.NewGreeterService(greeterUsecase)
 	grpcServer := server.NewGRPCServer(confServer, greeterService, logger)
 	httpServer := server.NewHTTPServer(confServer, greeterService, logger)
-	app := newApp(logger, grpcServer, httpServer)
+	dj := server.NewDJServer(confData, driver, httpServer, grpcServer, logger)
+	faker := server.NewFakeServer(dj)
+	app := newApp(logger, grpcServer, httpServer, faker)
 	return app, func() {
 		cleanup()
 	}, nil
