@@ -13,7 +13,7 @@ import (
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/google/wire"
 
-	"github.com/go-kratos/kratos-layout/ent"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent"
 
 	_ "github.com/lib/pq"
 )
@@ -80,7 +80,7 @@ func NewDriver(config *conf.Data, logger log.Logger) dialect.Driver {
 	return drv
 }
 
-func WithTx(ctx context.Context, client *ent.Client, fn func(txctx context.Context, tx *ent.Tx) error) error {
+func WithTx(ctx context.Context, client *ent.Client, fn func(ctx context.Context, tx *ent.Tx) error) error {
 	tx, err := client.Tx(ctx)
 	if err != nil {
 		return err

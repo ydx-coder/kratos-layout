@@ -10,8 +10,8 @@ import (
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/ent/predicate"
-	"github.com/go-kratos/kratos-layout/ent/user"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/predicate"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/user"
 )
 
 const (

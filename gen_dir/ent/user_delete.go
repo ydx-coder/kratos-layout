@@ -8,8 +8,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/go-kratos/kratos-layout/ent/predicate"
-	"github.com/go-kratos/kratos-layout/ent/user"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/predicate"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/user"
 )
 
 // UserDelete is the builder for deleting a User entity.

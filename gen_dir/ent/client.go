@@ -9,12 +9,12 @@ import (
 	"log"
 	"reflect"
 
-	"github.com/go-kratos/kratos-layout/ent/migrate"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/migrate"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/ent/user"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/user"
 )
 
 // Client is the client that holds all ent builders.
@@ -31,6 +31,16 @@ func NewClient(opts ...Option) *Client {
 	client := &Client{config: newConfig(opts...)}
 	client.init()
 	return client
+}
+
+// Export TxDriver for raw sql
+func (t *Tx) TxDriver(ctx context.Context) *txDriver {
+	return t.driver.(*txDriver)
+}
+
+// Export dialect.Driver
+func (c *Client) Driver() dialect.Driver {
+	return c.driver
 }
 
 func (c *Client) init() {

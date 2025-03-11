@@ -15,7 +15,7 @@ type DJ struct{}
 func NewDJServer(c *conf.Data, drv dialect.Driver, httpSrv *http.Server, grpcSrv *grpc.Server, logger log.Logger) *DJ {
 	migrateMode := dj.AppendOnly
 	switch c.DjConfig.MigrateMode {
-	case conf.MigrateMode_APPEND_ONLY:
+	case conf.MigrateMode_APPEND:
 		migrateMode = dj.AppendOnly
 	case conf.MigrateMode_DISABLED:
 		migrateMode = dj.DisableAll

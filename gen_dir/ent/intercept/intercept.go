@@ -7,9 +7,9 @@ import (
 	"fmt"
 
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/ent"
-	"github.com/go-kratos/kratos-layout/ent/predicate"
-	"github.com/go-kratos/kratos-layout/ent/user"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/predicate"
+	"github.com/go-kratos/kratos-layout/gen_dir/ent/user"
 )
 
 // The Query interface represents an operation that queries a graph.

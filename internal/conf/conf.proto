@@ -36,7 +36,7 @@ enum MigrateMode {
   // 不允许修改表
   DISABLED = 0;
   // 只允许追加字段
-  APPEND_ONLY = 1; 
+  APPEND = 1; 
   // 允许修改+删除
   UNLIMITED = 2;
 }
