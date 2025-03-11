@@ -17,7 +17,7 @@ require (
 	google.golang.org/grpc v1.71.0
 	google.golang.org/protobuf v1.36.5
 	repo.sweet7.com/backend/goutil.git v0.0.18
-	repo.sweet7.com/backend/lowcode.git v1.2.47
+	repo.sweet7.com/backend/lowcode.git v1.2.48
 )
 
 require (
