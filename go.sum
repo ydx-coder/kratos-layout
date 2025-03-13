@@ -715,8 +715,8 @@ honnef.co/go/tools v0.0.1-2019.2.3/go.mod h1:a3bituU0lyd329TUQxRnasdCoJDkEUEAqEt
 honnef.co/go/tools v0.0.1-2020.1.3/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9vFzvIQ3k=
 repo.sweet7.com/backend/goutil.git v0.0.18 h1:HBYCfoTDHrY8tnpln9r1qNMpeg2oLB+EP+tVHATEquc=
 repo.sweet7.com/backend/goutil.git v0.0.18/go.mod h1:kHq8ZHwhyeTvX+hcAwTqnpAK2/7EWFIUQWMsYxA98Qo=
-repo.sweet7.com/backend/lowcode.git v1.2.48 h1:x5WE2V2LMHrfTnUyXb4t/RNk8EdvbyxGanbElyiPT1c=
-repo.sweet7.com/backend/lowcode.git v1.2.48/go.mod h1:5Pz5eMLdJpiNIanivWjoOJo4rX61dCdWWJcQ9SXduo8=
+repo.sweet7.com/backend/lowcode.git v1.2.49 h1:xuaerNfSqlVefpyMu1V7XsD7o2Fwum3UanjR6ECEAqc=
+repo.sweet7.com/backend/lowcode.git v1.2.49/go.mod h1:5Pz5eMLdJpiNIanivWjoOJo4rX61dCdWWJcQ9SXduo8=
 rsc.io/binaryregexp v0.2.0/go.mod h1:qTv7/COck+e2FymRvadv62gMdZztPaShugOCi3I+8D8=
 rsc.io/quote/v3 v3.1.0/go.mod h1:yEA65RcK8LyAZtP9Kv3t0HmxON59tX3rD+tICJqUlj0=
 rsc.io/sampler v1.3.0/go.mod h1:T1hPZKmBbMNahiBKFy5HrXp6adAjACjK9JXDnKaTXpA=
