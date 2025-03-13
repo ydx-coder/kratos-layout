@@ -25,22 +25,29 @@ myapp/
 │ └── v1/
 │ ├── user.proto # Protobuf接口定义
 │ └── user_http.pb.go # 自动生成的HTTP代码
-├── cmd/*/
+├── cmd/myapp/
 │ ├── main.go # 服务入口
 │ └── wire.go # 依赖注入配置
+│ └── wire_gen.go # 依赖注入生成文件
 ├── configs/
 │ └── config.yaml # 本地开发配置
 ├── gen_dir/
 │ └── ent/ # 自动生成的ORM代码
 ├── internal/
-│ ├── biz/ # 业务用例
-│ │ └── user.go
-│ ├── data/ # 数据访问
+│ ├── data/ # 务数据访问，包含 cache、db 等封装，实现了 domain 层定义的 repo 接口
 │ │ └── user_repo.go
-│ ├── service/ # 服务实现
+│ │ └── data.go # var ProviderSet 定义data层依赖注入
+│ ├── biz/ # 业务逻辑的组装层
 │ │ └── user.go
-│ └── domain/ # 领域模型
+│ │ └── biz.go # var ProviderSet 定义biz层依赖注入
+│ └── domain/ # DDD的domain层，data类似DDD的repo,repo的接口在这里定义,使用依赖倒置的原则
 │   └── user.go
+│ ├── service/ # 实现了 api 定义的服务层，类似 DDD 的 application 层，处理 DTO 到 biz 领域实体的转换（DTO -> DO），同时协同各类 biz 交互，但是不应处理复杂逻辑
+│ │ └── user.go 
+│ │ └── service.go # var ProviderSet 定义service层依赖注入
+│ ├── server/ # 为http和grpc实例的创建和配置,以及注册对应的service
+│ │ └── http.go
+│ │ └── grpc.go 
 
 ## 关键代码模板
 
@@ -120,19 +127,21 @@ sequenceDiagram
     participant D as Data
     participant B as Biz
     participant S as Service
+    participant R as Server
     
     M->>W: 初始化配置
     W->>D: 创建数据实例
     W->>B: 创建Biz实例
     W->>S: 创建Service实例
-    S->>M: 返回服务对象
+    S->>R: 返回服务对象, 将服务注册到对应的路由,如http和grpc
+		R->>M: 服务启动
 ```
 
 ## 开发工作流
 1. 定义Proto接口 → `make api`
 2. 编写Ent Schema → `make ent`
 3. 实现Biz逻辑
-4. 配置依赖注入 → `make wire`
+4. 配置各层依赖注入 → `make wire`
 5. 启动服务 → `kratos run`
 
 ## 代码生成命令表
@@ -140,7 +149,7 @@ sequenceDiagram
 |--------------|---------------------|-------------------------|---------------------|
 | `make api`   | *.proto             | api/gen/...            | 修改proto文件时      |
 | `make ent`   | ent/schema/*.go     | gen_dir/ent/...        | 变更数据模型时        |
-| `make wire`  | cmd/*/wire.go         | cmd/*/wire_gen.go        | 依赖关系变更时        |
+| `make wire`  | cmd/*/wire.go       | cmd/*/wire_gen.go      | 依赖关系变更时        |
 
 ## 异常处理规范
 ```go
@@ -160,14 +169,6 @@ func (uc *UserUsecase) CreateUser(u *domain.User) error {
 	}
 	// ...
 }
-```
-
-## 监控指标要求
-```go
-// 必须包含的Prometheus指标
-http_requests_total{method, path, status}
-grpc_requests_total{method, code}
-database_query_duration_seconds
 ```
 
 ## 配置管理规范
