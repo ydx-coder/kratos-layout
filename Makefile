@@ -44,6 +44,16 @@ api:
 	       --openapi_out=fq_schema_naming=true,default_response=false:. \
 	       $(API_PROTO_FILES)
 
+.PHONY: ent
+# generate ent
+ent:
+	cd gen_dir && go generate ./ent
+
+.PHONY: wire
+# generate wire
+wire:
+	cd cmd && wire ./...
+
 .PHONY: build
 # build
 build:

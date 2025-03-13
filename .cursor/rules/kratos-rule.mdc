@@ -1,65 +1,217 @@
 ---
-description: Go-Kratos 框架
+description: 微服务框架规范
 globs: 
 alwaysApply: false
 ---
-## Go-Kratos 框架简介
+# Go-Kratos 微服务框架规范 v2.1
 
-**Go-Kratos** 是一个专为 Go 语言设计的微服务框架，适用于构建云原生应用。它提供了灵活且可定制的架构，支持 HTTP 和 gRPC 两种协议。框架设计注重模块化，允许开发者无缝集成各种第三方库和工具。其核心特性包括：
+## 核心架构
+```mermaid
+graph TD
+    A[API层] -->|HTTP/gRPC| B[Service层]
+    B -->|用例调用| C[Biz层]
+    C -->|数据访问| D[Data层]
+    D -->|数据库驱动| E[(Database)]
+    style A fill:#f9f,stroke:#333
+    style B fill:#ccf,stroke:#333
+    style C fill:#ff9,stroke:#333
+    style D fill:#9f9,stroke:#333
+```
 
-- **Protocol Buffers (Protobuf)**：用于定义 API，确保 HTTP 和 gRPC 服务的一致性。
-- **中间件支持**：内置支持追踪（OpenTelemetry）、指标（Prometheus）、恢复等功能。
-- **依赖注入**：通过 Google 的 Wire 工具管理依赖。
-- **配置管理**：支持多种配置源，便于在不同环境中管理设置。
+## 项目目录规范
+myapp/
+├── api/
+│ └── user/
+│ └── v1/
+│ ├── user.proto # Protobuf接口定义
+│ └── user_http.pb.go # 自动生成的HTTP代码
+├── cmd/*/
+│ ├── main.go # 服务入口
+│ └── wire.go # 依赖注入配置
+├── configs/
+│ └── config.yaml # 本地开发配置
+├── gen_dir/
+│ └── ent/ # 自动生成的ORM代码
+├── internal/
+│ ├── biz/ # 业务用例
+│ │ └── user.go
+│ ├── data/ # 数据访问
+│ │ └── user_repo.go
+│ ├── service/ # 服务实现
+│ │ └── user.go
+│ └── domain/ # 领域模型
+│   └── user.go
 
-Go-Kratos 框架轻量且基于插件设计，开发者可以根据项目需求进行定制，同时保持高效的开发体验。
+## 关键代码模板
 
-## 项目目录结构
+### API定义
+```protobuf:api/user/v1/user.proto
+syntax = "proto3";
+package user.v1;
 
-使用 `kratos new` 命令创建项目时，会生成基于 `kratos-layout` 模板的推荐目录结构。以下是每个目录的作用说明：
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (User) {}
+  rpc GetUser (GetUserRequest) returns (User) {}
+}
 
-- **`api/`**  
-  包含 API 定义，通常使用 Protobuf 文件，以及由这些文件生成的 Go 代码。该目录存储 gRPC 和 HTTP 的服务接口定义。  
-  - 示例：`api/helloworld/v1/greeter.proto`
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
 
-- **`cmd/`**  
-  应用程序的入口目录，包含主程序代码。  
-  - `main.go`：启动服务的主函数。  
-  - `wire.go`：使用 Wire 进行依赖注入，管理服务的依赖关系。
+message GetUserRequest {
+  int64 id = 1;
+}
 
-- **`configs/`**  
-  存放本地开发用的配置文件，通常采用 YAML 或其他格式，在运行时加载到服务中。  
-  - 示例：`configs/config.yaml`
+message User {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+}
+```
 
-- **`gen_dir/`**  
-  是动态生成的代码，比如 ent orm 根据 ent/schema文件自动生成的 crud代码 
-  - **`ent/`**：根据schema 自动生成的代码目录
+### 领域模型
+```go:internal/domain/user.go
+package domain
 
-- **`internal/`**  
-  包含私有代码，不允许外部包导入。此目录通常存放核心业务逻辑，确保代码封装性。  
-  - **`conf/`**：配置解析的结构体，通常由 Protobuf 文件生成。  
-  - **`data/`**：数据访问逻辑，例如数据库连接、查询和外部数据源交互。  
-  - **`service/`**：实现 API 中定义的业务逻辑和服务。  
-  - **`biz/`**：业务用例，充当服务层与数据层之间的中介。
-  - **`utils/`**：通用的公共组件。
-  - **`domain/`**: 定义服务的领域模型，包括实体（entity）和值对象（value object）。
-	
+import (
+	"errors"
+	"strings"
+)
 
-*注意：`internal/` 下的子目录可能因项目需求而有所不同。*
+type User struct {
+	ID    int64
+	Name  string
+	Email string
+}
 
-## 最佳实践
+// UserRepository 用户仓储接口
+type UserRepo interface {
+	Create(context.Context, *User) (*User, error)
+	Update(context.Context, *User) error
+	Delete(context.Context, uint64) error
+	List(context.Context, int32, int32) ([]*User, int, error)
+}
 
-为更好地使用 Go-Kratos 框架，建议遵循以下指南：
+// UserUsecase 定义用例接口
+type UserUsecase interface {
+	Create(ctx context.Context, u *User) (*User, error)
+	Update(ctx context.Context, u *User) error
+	Delete(ctx context.Context, id uint64) error
+	List(ctx context.Context, pageNum, pageSize int32) ([]*User, int, error)
+}
 
-- **API 定义**：使用 Protobuf 定义 API，确保 HTTP 和 gRPC 服务的一致性。
-- **配置管理**：将配置文件存储在 `configs/` 目录中，并利用框架的配置组件动态加载。
-- **业务逻辑**：将业务逻辑组织在 `internal/` 目录中，避免被外部包导入，保持封装性。
-- **依赖注入**：在 `cmd/wire.go` 中使用 Wire 管理依赖，确保代码整洁且易于维护。
-- **中间件**：利用 Kratos 的中间件支持，实现日志记录、追踪和指标等功能，提升服务的可观测性和可靠性。
+func (u *User) Validate() error {
+	switch {
+	case u.Name == "":
+		return errors.New("用户名不能为空")
+	case !strings.Contains(u.Email, "@"):
+		return errors.New("邮箱格式错误")
+	}
+	return nil
+}
+```
 
-## 参考资源
+## 依赖注入流程
+```mermaid
+sequenceDiagram
+    participant M as main.go
+    participant W as wire_gen.go
+    participant D as Data
+    participant B as Biz
+    participant S as Service
+    
+    M->>W: 初始化配置
+    W->>D: 创建数据实例
+    W->>B: 创建Biz实例
+    W->>S: 创建Service实例
+    S->>M: 返回服务对象
+```
 
-如需更详细信息，可参考以下资源：
+## 开发工作流
+1. 定义Proto接口 → `make api`
+2. 编写Ent Schema → `make ent`
+3. 实现Biz逻辑
+4. 配置依赖注入 → `make wire`
+5. 启动服务 → `kratos run`
 
-- [Go-Kratos 官方文档](mdc:https:/go-kratos.dev)
-- [Kratos Layout 模板](mdc:https:/github.com/go-kratos/kratos-layout)
+## 代码生成命令表
+| 命令         | 输入                  | 输出                    | 触发条件              |
+|--------------|---------------------|-------------------------|---------------------|
+| `make api`   | *.proto             | api/gen/...            | 修改proto文件时      |
+| `make ent`   | ent/schema/*.go     | gen_dir/ent/...        | 变更数据模型时        |
+| `make wire`  | cmd/*/wire.go         | cmd/*/wire_gen.go        | 依赖关系变更时        |
+
+## 异常处理规范
+```go
+// Data层返回原始错误
+func (r *userRepo) FindByID(id int64) (*domain.User, error) {
+	user, err := r.data.db.User.Get(...)
+	if ent.IsNotFound(err) {
+		return nil, errors.Wrap(err, "用户不存在")
+	}
+	return user, err
+}
+
+// Biz层添加业务上下文
+func (uc *UserUsecase) CreateUser(u *domain.User) error {
+	if err := u.Validate(); err != nil {
+		return errors.Wrap(err, "业务校验失败")
+	}
+	// ...
+}
+```
+
+## 监控指标要求
+```go
+// 必须包含的Prometheus指标
+http_requests_total{method, path, status}
+grpc_requests_total{method, code}
+database_query_duration_seconds
+```
+
+## 配置管理规范
+```yaml:configs/config.yaml
+server:
+  http:
+    addr: 0.0.0.0:8000
+  grpc:
+    addr: 0.0.0.0:9000
+data:
+  database:
+    driver: postgres
+    source: host=127.0.0.1 port=5432 user=kratos password=kratos dbname=kratos sslmode=disable
+  redis:
+    addr: 127.0.0.1:6379
+```
+
+## Ent Schema示例
+```go:ent/schema/user.go
+type User struct {
+	ent.Schema
+}
+
+func (User) Fields() []ent.Field {
+	return []ent.Field{
+		field.Int64("id"),
+		field.String("name").MaxLen(50),
+		field.String("email").Unique(),
+		field.Time("created_at").Immutable(),
+		field.Time("updated_at").UpdateDefault(time.Now),
+	}
+}
+```
+
+## Data层集成示例
+```go:internal/data/user_repo.go
+func (r *userRepo) Save(u *domain.User) (int64, error) {
+	user, err := r.data.db.User.
+		Create().
+		SetName(u.Name).
+		SetEmail(u.Email).
+		Save(ctx)
+	return user.ID, ConvertEntError(err)
+}
+```
+
+该文档已集成所有最佳实践，可作为项目开发的标准参考规范。

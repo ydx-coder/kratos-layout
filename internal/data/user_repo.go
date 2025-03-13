@@ -3,24 +3,26 @@ package data
 import (
 	"context"
 
-	"github.com/go-kratos/kratos-layout/internal/biz"
-
+	"github.com/go-kratos/kratos-layout/internal/domain"
 	"github.com/go-kratos/kratos/v2/log"
 )
 
+// userRepo 实现 domain.UserRepo 接口
 type userRepo struct {
 	data *Data
 	log  *log.Helper
 }
 
-func NewUserRepo(data *Data, logger log.Logger) biz.UserRepo {
+// NewUserRepo 创建用户仓储实例
+func NewUserRepo(data *Data, logger log.Logger) domain.UserRepo {
 	return &userRepo{
 		data: data,
 		log:  log.NewHelper(logger),
 	}
 }
 
-func (r *userRepo) Create(ctx context.Context, u *biz.User) (*biz.User, error) {
+// Create 创建用户
+func (r *userRepo) Create(ctx context.Context, u *domain.User) (*domain.User, error) {
 	po, err := r.data.db.User.Create().
 		SetAge(u.Age).
 		SetName(u.Name).
@@ -29,7 +31,7 @@ func (r *userRepo) Create(ctx context.Context, u *biz.User) (*biz.User, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &biz.User{
+	return &domain.User{
 		ID:       uint64(po.ID),
 		Name:     po.Name,
 		Age:      po.Age,
@@ -37,7 +39,8 @@ func (r *userRepo) Create(ctx context.Context, u *biz.User) (*biz.User, error) {
 	}, nil
 }
 
-func (r *userRepo) Update(ctx context.Context, u *biz.User) error {
+// Update 更新用户
+func (r *userRepo) Update(ctx context.Context, u *domain.User) error {
 	_, err := r.data.db.User.UpdateOneID(int(u.ID)).
 		SetAge(u.Age).
 		SetName(u.Name).
@@ -45,11 +48,13 @@ func (r *userRepo) Update(ctx context.Context, u *biz.User) error {
 	return err
 }
 
+// Delete 删除用户
 func (r *userRepo) Delete(ctx context.Context, id uint64) error {
 	return r.data.db.User.DeleteOneID(int(id)).Exec(ctx)
 }
 
-func (r *userRepo) List(ctx context.Context, pageNum, pageSize int32) ([]*biz.User, int, error) {
+// List 获取用户列表
+func (r *userRepo) List(ctx context.Context, pageNum, pageSize int32) ([]*domain.User, int, error) {
 	total, err := r.data.db.User.Query().Count(ctx)
 	if err != nil {
 		return nil, 0, err
@@ -64,9 +69,9 @@ func (r *userRepo) List(ctx context.Context, pageNum, pageSize int32) ([]*biz.Us
 		return nil, 0, err
 	}
 
-	var users []*biz.User
+	var users []*domain.User
 	for _, po := range pos {
-		users = append(users, &biz.User{
+		users = append(users, &domain.User{
 			ID:       uint64(po.ID),
 			Name:     po.Name,
 			Age:      po.Age,

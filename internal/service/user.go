@@ -4,7 +4,7 @@ import (
 	"context"
 
 	userv1 "github.com/go-kratos/kratos-layout/api/user/v1"
-	"github.com/go-kratos/kratos-layout/internal/biz"
+	"github.com/go-kratos/kratos-layout/internal/domain"
 
 	"github.com/go-kratos/kratos/v2/log"
 	"google.golang.org/protobuf/types/known/emptypb"
@@ -13,11 +13,11 @@ import (
 type UserService struct {
 	userv1.UnimplementedUserServer
 
-	uc  *biz.UserUsecase
+	uc  domain.UserUsecase
 	log *log.Helper
 }
 
-func NewUserService(uc *biz.UserUsecase, logger log.Logger) *UserService {
+func NewUserService(uc domain.UserUsecase, logger log.Logger) *UserService {
 	return &UserService{
 		uc:  uc,
 		log: log.NewHelper(logger),
@@ -25,7 +25,7 @@ func NewUserService(uc *biz.UserUsecase, logger log.Logger) *UserService {
 }
 
 func (s *UserService) CreateUser(ctx context.Context, req *userv1.CreateUserRequest) (*userv1.CreateUserReply, error) {
-	user, err := s.uc.Create(ctx, &biz.User{
+	user, err := s.uc.Create(ctx, &domain.User{
 		Name:     req.Name,
 		Age:      int(req.Age),
 		TenantID: req.TenantId,
@@ -39,7 +39,7 @@ func (s *UserService) CreateUser(ctx context.Context, req *userv1.CreateUserRequ
 }
 
 func (s *UserService) UpdateUser(ctx context.Context, req *userv1.UpdateUserRequest) (*userv1.UpdateUserReply, error) {
-	err := s.uc.Update(ctx, &biz.User{
+	err := s.uc.Update(ctx, &domain.User{
 		ID:   req.Id,
 		Name: req.Name,
 		Age:  int(req.Age),
