@@ -19,20 +19,26 @@ import (
 )
 
 // ProviderSet is data providers.
-var ProviderSet = wire.NewSet(NewData, NewGreeterRepo, NewEntClient, NewDriver)
+var ProviderSet = wire.NewSet(NewData, NewUserRepo, NewEntClient, NewDriver)
 
 // Data .
 type Data struct {
-	dbcli *ent.Client
+	db  *ent.Client
+	log *log.Helper
 }
 
 // NewData .
-func NewData(dbcli *ent.Client, logger log.Logger) (*Data, func(), error) {
-	cleanup := func() {
-		log.NewHelper(logger).Info("closing the data resources")
+func NewData(entClient *ent.Client, logger log.Logger) (*Data, func(), error) {
+	log := log.NewHelper(logger)
+	d := &Data{
+		db:  entClient,
+		log: log,
 	}
-
-	return &Data{dbcli: dbcli}, cleanup, nil
+	return d, func() {
+		if err := d.db.Close(); err != nil {
+			log.Error(err)
+		}
+	}, nil
 }
 
 func NewEntClient(drv dialect.Driver, config *conf.Data) *ent.Client {

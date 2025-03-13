@@ -21,7 +21,11 @@ func WithTenant(ctx context.Context, tenantID uint64) context.Context {
 func TenantFromContext(ctx context.Context) (uint64, error) {
 	tid, ok := ctx.Value(tenantKey{}).(uint64)
 	if !ok {
-		return 0, fmt.Errorf("tenant id not found in context")
+		tid = GetTenantIDFromMeta(ctx)
+		if tid == 0 {
+			// 如果没有租户ID,返回错误
+			return 0, fmt.Errorf("tenant id not found in context")
+		}
 	}
 	return tid, nil
 }

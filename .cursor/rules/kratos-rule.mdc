@@ -1,0 +1,65 @@
+---
+description: Go-Kratos 框架
+globs: 
+alwaysApply: false
+---
+## Go-Kratos 框架简介
+
+**Go-Kratos** 是一个专为 Go 语言设计的微服务框架，适用于构建云原生应用。它提供了灵活且可定制的架构，支持 HTTP 和 gRPC 两种协议。框架设计注重模块化，允许开发者无缝集成各种第三方库和工具。其核心特性包括：
+
+- **Protocol Buffers (Protobuf)**：用于定义 API，确保 HTTP 和 gRPC 服务的一致性。
+- **中间件支持**：内置支持追踪（OpenTelemetry）、指标（Prometheus）、恢复等功能。
+- **依赖注入**：通过 Google 的 Wire 工具管理依赖。
+- **配置管理**：支持多种配置源，便于在不同环境中管理设置。
+
+Go-Kratos 框架轻量且基于插件设计，开发者可以根据项目需求进行定制，同时保持高效的开发体验。
+
+## 项目目录结构
+
+使用 `kratos new` 命令创建项目时，会生成基于 `kratos-layout` 模板的推荐目录结构。以下是每个目录的作用说明：
+
+- **`api/`**  
+  包含 API 定义，通常使用 Protobuf 文件，以及由这些文件生成的 Go 代码。该目录存储 gRPC 和 HTTP 的服务接口定义。  
+  - 示例：`api/helloworld/v1/greeter.proto`
+
+- **`cmd/`**  
+  应用程序的入口目录，包含主程序代码。  
+  - `main.go`：启动服务的主函数。  
+  - `wire.go`：使用 Wire 进行依赖注入，管理服务的依赖关系。
+
+- **`configs/`**  
+  存放本地开发用的配置文件，通常采用 YAML 或其他格式，在运行时加载到服务中。  
+  - 示例：`configs/config.yaml`
+
+- **`gen_dir/`**  
+  是动态生成的代码，比如 ent orm 根据 ent/schema文件自动生成的 crud代码 
+  - **`ent/`**：根据schema 自动生成的代码目录
+
+- **`internal/`**  
+  包含私有代码，不允许外部包导入。此目录通常存放核心业务逻辑，确保代码封装性。  
+  - **`conf/`**：配置解析的结构体，通常由 Protobuf 文件生成。  
+  - **`data/`**：数据访问逻辑，例如数据库连接、查询和外部数据源交互。  
+  - **`service/`**：实现 API 中定义的业务逻辑和服务。  
+  - **`biz/`**：业务用例，充当服务层与数据层之间的中介。
+  - **`utils/`**：通用的公共组件。
+  - **`domain/`**: 定义服务的领域模型，包括实体（entity）和值对象（value object）。
+	
+
+*注意：`internal/` 下的子目录可能因项目需求而有所不同。*
+
+## 最佳实践
+
+为更好地使用 Go-Kratos 框架，建议遵循以下指南：
+
+- **API 定义**：使用 Protobuf 定义 API，确保 HTTP 和 gRPC 服务的一致性。
+- **配置管理**：将配置文件存储在 `configs/` 目录中，并利用框架的配置组件动态加载。
+- **业务逻辑**：将业务逻辑组织在 `internal/` 目录中，避免被外部包导入，保持封装性。
+- **依赖注入**：在 `cmd/wire.go` 中使用 Wire 管理依赖，确保代码整洁且易于维护。
+- **中间件**：利用 Kratos 的中间件支持，实现日志记录、追踪和指标等功能，提升服务的可观测性和可靠性。
+
+## 参考资源
+
+如需更详细信息，可参考以下资源：
+
+- [Go-Kratos 官方文档](mdc:https:/go-kratos.dev)
+- [Kratos Layout 模板](mdc:https:/github.com/go-kratos/kratos-layout)

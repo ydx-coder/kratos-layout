@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package user.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "kratos-layout/api/user/v1;v1";
+
+// 用户服务
+service User {
+  // 创建用户
+  rpc CreateUser (CreateUserRequest) returns (CreateUserReply) {
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+  // 更新用户
+  rpc UpdateUser (UpdateUserRequest) returns (UpdateUserReply) {
+    option (google.api.http) = {
+      put: "/v1/users/{id}"
+      body: "*"
+    };
+  }
+  // 删除用户
+  rpc DeleteUser (DeleteUserRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/users/{id}"
+    };
+  }
+  // 获取用户列表
+  rpc ListUsers (ListUsersRequest) returns (ListUsersReply) {
+    option (google.api.http) = {
+      get: "/v1/users"
+    };
+  }
+}
+
+// 创建用户请求
+message CreateUserRequest {
+  string name = 1;
+  int32 age = 2;
+  uint64 tenant_id = 3;
+}
+
+// 创建用户响应
+message CreateUserReply {
+  uint64 id = 1;
+}
+
+// 更新用户请求
+message UpdateUserRequest {
+  uint64 id = 1;
+  string name = 2;
+  int32 age = 3;
+}
+
+// 更新用户响应
+message UpdateUserReply {
+  bool success = 1;
+}
+
+// 删除用户请求
+message DeleteUserRequest {
+  uint64 id = 1;
+}
+
+// 用户列表请求
+message ListUsersRequest {
+  uint32 page_size = 1;
+  uint32 page_num = 2;
+}
+
+// 用户信息
+message UserInfo {
+  uint64 id = 1;
+  string name = 2;
+  int32 age = 3;
+  uint64 tenant_id = 4;
+}
+
+// 用户列表响应
+message ListUsersReply {
+  repeated UserInfo users = 1;
+  uint32 total = 2;
+} 

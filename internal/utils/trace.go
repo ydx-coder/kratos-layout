@@ -4,12 +4,14 @@ import (
 	"context"
 	"crypto/rand"
 	"fmt"
+	"strings"
 
 	"ariga.io/sqlcomment"
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/go-kratos/kratos/v2/middleware"
 	"github.com/go-kratos/kratos/v2/middleware/metadata"
 	"github.com/go-kratos/kratos/v2/transport"
+	"github.com/go-kratos/kratos/v2/transport/grpc"
 	trangrpc "github.com/go-kratos/kratos/v2/transport/grpc"
 	"github.com/go-kratos/kratos/v2/transport/http"
 	"go.opencensus.io/trace"
@@ -26,7 +28,7 @@ const (
 
 // TraceID returns a traceid valuer.
 func TraceID() log.Valuer {
-	return func(ctx context.Context) interface{} {
+	return func(ctx context.Context) any {
 		tp, _ := transport.FromServerContext(ctx)
 		traceId := ""
 		if tp == nil {
@@ -46,7 +48,7 @@ func TraceID() log.Valuer {
 
 // SpanID returns a spanid valuer.
 func SpanID() log.Valuer {
-	return func(ctx context.Context) interface{} {
+	return func(ctx context.Context) any {
 		tp, _ := transport.FromServerContext(ctx)
 		if tp == nil {
 			return ""
@@ -67,17 +69,23 @@ func SpanID() log.Valuer {
 // trace middleware: 将traceId添加到返回头里
 func TraceServer() middleware.Middleware {
 	return func(handler middleware.Handler) middleware.Handler {
-		return func(ctx context.Context, req interface{}) (reply interface{}, err error) {
+		return func(ctx context.Context, req any) (reply any, err error) {
 			if tr, ok := transport.FromServerContext(ctx); ok {
-				// 断言成HTTP的Transport可以拿到特殊信息
-				if ht, ok := tr.(*http.Transport); ok {
-					traceId := ht.RequestHeader().Get(IstioTraceId)
-					if len(traceId) == 0 {
-						traceId = generateTraceID().String()
-						tr.RequestHeader().Set(IstioTraceId, traceId)
-					}
-					tr.ReplyHeader().Set("trace-id", traceId)
+				traceID := ""
+				switch tpKind := tr.Kind(); tpKind {
+				case transport.KindHTTP:
+					tpHttp := tr.(*http.Transport)
+					traceID = tpHttp.RequestHeader().Get(IstioTraceId)
+				case transport.KindGRPC:
+					tpGRPC := tr.(*grpc.Transport)
+					traceID = tpGRPC.RequestHeader().Get(strings.ToLower(IstioTraceId))
 				}
+
+				if len(traceID) == 0 {
+					traceID = generateTraceID().String()
+					tr.RequestHeader().Set(IstioTraceId, traceID)
+				}
+				tr.ReplyHeader().Set("trace-id", traceID)
 			}
 
 			return handler(ctx, req)
@@ -87,7 +95,7 @@ func TraceServer() middleware.Middleware {
 
 // meta middleware: 设置metadata 默认前缀
 func MetaServer() middleware.Middleware {
-	return metadata.Server(metadata.WithPropagatedPrefix(IstioPrefix))
+	return metadata.Server(metadata.WithPropagatedPrefix(IstioPrefix, TENANT_ID_HEADER))
 }
 
 // sql 注解里添加trace_id
@@ -103,15 +111,15 @@ func (tr TraceIDCommenter) Tag(ctx context.Context) sqlcomment.Tags {
 
 // UserID returns a userid valuer.
 func UserID() log.Valuer {
-	return func(ctx context.Context) interface{} {
-		return GetUserID(ctx)
+	return func(ctx context.Context) any {
+		return GetUserIDFromMeta(ctx)
 	}
 }
 
 // TenantID returns a tenantid valuer.
 func TenantID() log.Valuer {
-	return func(ctx context.Context) interface{} {
-		return GetTenantID(ctx)
+	return func(ctx context.Context) any {
+		return GetTenantIDFromMeta(ctx)
 	}
 }
 
