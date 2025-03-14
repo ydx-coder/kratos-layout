@@ -140,9 +140,10 @@ sequenceDiagram
 ## 开发工作流
 1. 定义Proto接口 → `make api`
 2. 编写Ent Schema → `make ent`
-3. 实现Biz逻辑
-4. 配置各层依赖注入 → `make wire`
-5. 启动服务 → `kratos run`
+3. 实现Biz, domain, service, data层逻辑
+4. 注册service 服务到路由 internal/server/http, internal/server/grpc
+5. 配置各层依赖注入 → `make wire`
+6. 启动服务 → `kratos run`
 
 ## 代码生成命令表
 | 命令         | 输入                  | 输出                    | 触发条件              |
