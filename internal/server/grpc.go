@@ -17,8 +17,8 @@ func NewGRPCServer(c *conf.Server, userService *service.UserService, logger log.
 		grpc.Middleware(
 			recovery.Recovery(),
 			utils.TraceServer(),
-			utils.LogServer(logger),
 			utils.MetaServer(),
+			utils.LogServer(logger),
 		),
 	}
 	if c.Grpc.Network != "" {
