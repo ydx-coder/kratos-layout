@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	userv1 "github.com/go-kratos/kratos-layout/api/user/v1"
+	userv1 "github.com/go-kratos/kratos-layout/gen/api/user/v1"
 	"github.com/go-kratos/kratos-layout/internal/domain"
 
 	"github.com/go-kratos/kratos/v2/log"

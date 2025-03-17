@@ -1,7 +1,7 @@
 package server
 
 import (
-	userv1 "github.com/go-kratos/kratos-layout/api/user/v1"
+	userv1 "github.com/go-kratos/kratos-layout/gen/api/user/v1"
 	"github.com/go-kratos/kratos-layout/internal/conf"
 	"github.com/go-kratos/kratos-layout/internal/service"
 	"github.com/go-kratos/kratos-layout/internal/utils"
