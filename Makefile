@@ -47,7 +47,7 @@ api:
 .PHONY: ent
 # generate ent
 ent:
-	cd gen && go generate ./ent
+	cd gen/database && go generate ./ent
 
 .PHONY: wire
 # generate wire

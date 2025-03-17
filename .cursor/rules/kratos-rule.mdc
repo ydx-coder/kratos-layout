@@ -22,9 +22,8 @@ graph TD
 myapp/
 ├── api/
 │ └── user/
-│ └── v1/
-│ ├── user.proto # Protobuf接口定义
-│ └── user_http.pb.go # 自动生成的HTTP代码
+│		└── v1/
+│			└── user.proto # Protobuf接口定义
 ├── cmd/myapp/
 │ ├── main.go # 服务入口
 │ └── wire.go # 依赖注入配置
@@ -32,9 +31,10 @@ myapp/
 ├── configs/
 │ └── config.yaml # 本地开发配置
 ├── gen/
-│ └── ent/ # 自动生成的ORM代码
+│ └── database/ent/ # ent自动生成的ORM代码
+│ └── api/ # protobuf自动生成的HTTP,GRPC代码
 ├── internal/
-│ ├── data/ # 务数据访问，包含 cache、db 等封装，实现了 domain 层定义的 repo 接口
+│ ├── data/ # 业务数据访问，包含 cache、db 等封装, 实现了 domain 层定义的 repo 接口
 │ │ └── user_repo.go
 │ │ └── data.go # var ProviderSet 定义data层依赖注入
 │ ├── biz/ # 业务逻辑的组装层
@@ -140,16 +140,16 @@ sequenceDiagram
 ## 开发工作流
 1. 定义Proto接口 → `make api`
 2. 编写Ent Schema → `make ent`
-3. 实现Biz, domain, service, data层逻辑
+3. 实现biz, domain, service, data层逻辑
 4. 注册service 服务到路由 internal/server/http, internal/server/grpc
 5. 配置各层依赖注入 → `make wire`
 6. 启动服务 → `kratos run`
 
 ## 代码生成命令表
-| 命令         | 输入                  | 输出                    | 触发条件              |
-|--------------|---------------------|-------------------------|---------------------|
-| `make api`   | *.proto             | api/gen/...            | 修改proto文件时      |
-| `make ent`   | ent/schema/*.go     | gen/database/ent/...        | 变更数据模型时        |
+| 命令         | 输入                | 输出                   | 触发条件              |
+|--------------|---------------------|------------------------|-----------------------|
+| `make api`   | *.proto             | gen/api/...            | 修改proto文件时       |
+| `make ent`   | ent/schema/*.go     | gen/database/ent/...   | 变更数据模型时        |
 | `make wire`  | cmd/*/wire.go       | cmd/*/wire_gen.go      | 依赖关系变更时        |
 
 ## 异常处理规范
