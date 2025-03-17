@@ -31,7 +31,7 @@ myapp/
 │ └── wire_gen.go # 依赖注入生成文件
 ├── configs/
 │ └── config.yaml # 本地开发配置
-├── gen_dir/
+├── gen/
 │ └── ent/ # 自动生成的ORM代码
 ├── internal/
 │ ├── data/ # 务数据访问，包含 cache、db 等封装，实现了 domain 层定义的 repo 接口
@@ -149,7 +149,7 @@ sequenceDiagram
 | 命令         | 输入                  | 输出                    | 触发条件              |
 |--------------|---------------------|-------------------------|---------------------|
 | `make api`   | *.proto             | api/gen/...            | 修改proto文件时      |
-| `make ent`   | ent/schema/*.go     | gen_dir/ent/...        | 变更数据模型时        |
+| `make ent`   | ent/schema/*.go     | gen/database/ent/...        | 变更数据模型时        |
 | `make wire`  | cmd/*/wire.go       | cmd/*/wire_gen.go      | 依赖关系变更时        |
 
 ## 异常处理规范

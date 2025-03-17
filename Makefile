@@ -47,7 +47,7 @@ api:
 .PHONY: ent
 # generate ent
 ent:
-	cd gen_dir && go generate ./ent
+	cd gen && go generate ./ent
 
 .PHONY: wire
 # generate wire

@@ -101,7 +101,7 @@ sequenceDiagram
 | 命令         | 输入                  | 输出                    | 触发条件              |
 |--------------|---------------------|-------------------------|---------------------|
 | `make api`   | *.proto             | api/gen/...            | 修改proto文件时      |
-| `make ent`   | ent/schema/*.go     | gen_dir/ent/...        | 变更数据模型时        |
+| `make ent`   | ent/schema/*.go     | gen/database/ent/...        | 变更数据模型时        |
 | `make wire`  | cmd/wire.go         | cmd/wire_gen.go        | 依赖关系变更时        |
 
 ## 异常处理规范

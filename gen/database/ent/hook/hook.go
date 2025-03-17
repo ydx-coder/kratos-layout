@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/go-kratos/kratos-layout/gen_dir/ent"
+	"github.com/go-kratos/kratos-layout/gen/database/ent"
 )
 
 // The UserFunc type is an adapter to allow the use of ordinary

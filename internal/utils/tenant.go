@@ -6,7 +6,7 @@ import (
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/gen_dir/ent/intercept"
+	"github.com/go-kratos/kratos-layout/gen/database/ent/intercept"
 )
 
 // 定义租户ID的context key

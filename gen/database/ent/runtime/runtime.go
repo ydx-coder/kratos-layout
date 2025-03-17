@@ -2,7 +2,7 @@
 
 package runtime
 
-// The schema-stitching logic is generated in github.com/go-kratos/kratos-layout/gen_dir/ent/runtime.go
+// The schema-stitching logic is generated in github.com/go-kratos/kratos-layout/gen/database/ent/runtime.go
 
 const (
 	Version = "v0.14.3" // Version of ent codegen.
