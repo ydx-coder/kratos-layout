@@ -4,6 +4,7 @@ package user.v1;
 
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "buf/validate/validate.proto";
 
 option go_package = "kratos-layout/api/user/v1;v1";
 
@@ -40,7 +41,7 @@ service User {
 // 创建用户请求
 message CreateUserRequest {
   string name = 1;
-  int32 age = 2;
+  int32 age = 2 [(buf.validate.field).int32.lte = 100];
   uint64 tenant_id = 3;
 }
 
@@ -53,7 +54,7 @@ message CreateUserReply {
 message UpdateUserRequest {
   uint64 id = 1;
   string name = 2;
-  int32 age = 3;
+  int32 age = 3 [(buf.validate.field).int32.lte = 100];
 }
 
 // 更新用户响应
