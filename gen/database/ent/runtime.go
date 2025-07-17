@@ -3,8 +3,8 @@
 package ent
 
 import (
-	"github.com/go-kratos/kratos-layout/gen/database/ent/schema"
 	"github.com/go-kratos/kratos-layout/gen/database/ent/user"
+	"github.com/go-kratos/kratos-layout/internal/data/schema"
 )
 
 // The init function reads all schema descriptors with runtime code
