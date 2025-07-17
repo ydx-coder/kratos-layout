@@ -9,7 +9,7 @@ import (
 
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/go-kratos/kratos-layout/gen/database/ent/user"
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent/user"
 )
 
 // UserCreate is the builder for creating a User entity.

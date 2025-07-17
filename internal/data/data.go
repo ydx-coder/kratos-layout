@@ -13,7 +13,7 @@ import (
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/google/wire"
 
-	"github.com/go-kratos/kratos-layout/gen/database/ent"
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent"
 
 	_ "github.com/lib/pq"
 )

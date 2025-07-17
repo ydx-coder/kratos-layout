@@ -9,12 +9,12 @@ import (
 	"log"
 	"reflect"
 
-	"github.com/go-kratos/kratos-layout/gen/database/ent/migrate"
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent/migrate"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/gen/database/ent/user"
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent/user"
 )
 
 // Client is the client that holds all ent builders.

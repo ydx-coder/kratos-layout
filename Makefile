@@ -38,9 +38,9 @@ config:
 api:
 	protoc --proto_path=./api \
 	       --proto_path=./third_party \
- 	       --go_out=paths=source_relative:./gen/api \
- 	       --go-http_out=paths=source_relative:./gen/api \
- 	       --go-grpc_out=paths=source_relative:./gen/api \
+ 	       --go_out=paths=source_relative:./internal/gen/api \
+ 	       --go-http_out=paths=source_relative:./internal/gen/api \
+ 	       --go-grpc_out=paths=source_relative:./internal/gen/api \
 	       --openapi_out=fq_schema_naming=true,default_response=false:. \
 	       $(API_PROTO_FILES)
 

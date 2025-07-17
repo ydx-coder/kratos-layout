@@ -4,7 +4,7 @@ package user
 
 import (
 	"entgo.io/ent/dialect/sql"
-	"github.com/go-kratos/kratos-layout/gen/database/ent/predicate"
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent/predicate"
 )
 
 // ID filters vertices based on their ID field.
