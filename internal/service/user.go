@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	userv1 "github.com/go-kratos/kratos-layout/internal/gen/api/user/v1"
 	"github.com/go-kratos/kratos-layout/internal/domain"
+	userv1 "github.com/go-kratos/kratos-layout/internal/gen/api/user/v1"
 
 	"github.com/go-kratos/kratos/v2/log"
 	"google.golang.org/protobuf/types/known/emptypb"
@@ -47,6 +47,7 @@ func (s *UserService) UpdateUser(ctx context.Context, req *userv1.UpdateUserRequ
 	if err != nil {
 		return nil, err
 	}
+
 	return &userv1.UpdateUserReply{
 		Success: true,
 	}, nil

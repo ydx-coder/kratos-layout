@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package user.v1;
+import "errors/errors.proto";
+
+option go_package = "kratos-layout/api/user/v1;v1";
+
+// 用户服务错误原因枚举
+enum ErrorReason {
+  // 未指定错误
+  ERROR_REASON_UNSPECIFIED = 0;
+  // 用户未找到
+  USER_NOT_FOUND = 1 [(errors.code) = 404];
+  // 用户已存在
+  USER_ALREADY_EXISTS = 2;
+  // 无效的用户参数
+  INVALID_USER_PARAMS = 3;
+  // 租户ID无效
+  INVALID_TENANT_ID = 4;
+  // 用户名已被使用
+  USERNAME_ALREADY_TAKEN = 5;
+  // 年龄超出范围
+  AGE_OUT_OF_RANGE = 6;
+  // 权限不足
+  INSUFFICIENT_PERMISSION = 7;
+  // 数据库操作失败
+  DATABASE_ERROR = 8;
+}

@@ -41,6 +41,7 @@ api:
  	       --go_out=paths=source_relative:./internal/gen/api \
  	       --go-http_out=paths=source_relative:./internal/gen/api \
  	       --go-grpc_out=paths=source_relative:./internal/gen/api \
+	       --go-errors_out=paths=source_relative:./internal/gen/api \
 	       --openapi_out=fq_schema_naming=true,default_response=false:. \
 	       $(API_PROTO_FILES)
 

@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 
+	"github.com/go-kratos/kratos-layout/internal/gen/database/ent"
 	"github.com/go-kratos/kratos-layout/internal/domain"
 	"github.com/go-kratos/kratos/v2/log"
 )
@@ -51,6 +52,24 @@ func (r *userRepo) Update(ctx context.Context, u *domain.User) error {
 // Delete 删除用户
 func (r *userRepo) Delete(ctx context.Context, id uint64) error {
 	return r.data.db.User.DeleteOneID(int(id)).Exec(ctx)
+}
+
+// Get 获取用户
+func (r *userRepo) Get(ctx context.Context, id uint64) (*domain.User, error) {
+	po, err := r.data.db.User.Get(ctx, int(id))
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return nil, domain.ErrUserNotFound
+		}
+		return nil, err
+	}
+
+	return &domain.User{
+		ID:       uint64(po.ID),
+		Name:     po.Name,
+		Age:      po.Age,
+		TenantID: po.TenantID,
+	}, nil
 }
 
 // List 获取用户列表
