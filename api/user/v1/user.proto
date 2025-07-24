@@ -40,9 +40,19 @@ service User {
 
 // 创建用户请求
 message CreateUserRequest {
-  string name = 1;
-  int32 age = 2 [(buf.validate.field).int32.lte = 100];
-  uint64 tenant_id = 3;
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 50,
+    pattern: "^[\\u4e00-\\u9fa5a-zA-Z]+$"
+  }];
+  int32 age = 2 [(buf.validate.field).int32 = {
+    gte: 1,
+    lte: 150
+  }];
+  uint64 tenant_id = 3 [(buf.validate.field).uint64 = {
+    gt: 0,
+    lte: 999999
+  }];
 }
 
 // 创建用户响应
@@ -52,9 +62,16 @@ message CreateUserReply {
 
 // 更新用户请求
 message UpdateUserRequest {
-  uint64 id = 1;
-  string name = 2;
-  int32 age = 3 [(buf.validate.field).int32.lte = 100];
+  uint64 id = 1 [(buf.validate.field).uint64.gt = 0];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 50,
+    pattern: "^[\\u4e00-\\u9fa5a-zA-Z]+$"
+  }];
+  int32 age = 3 [(buf.validate.field).int32 = {
+    gte: 1,
+    lte: 150
+  }];
 }
 
 // 更新用户响应
@@ -64,13 +81,16 @@ message UpdateUserReply {
 
 // 删除用户请求
 message DeleteUserRequest {
-  uint64 id = 1;
+  uint64 id = 1 [(buf.validate.field).uint64.gt = 0];
 }
 
 // 用户列表请求
 message ListUsersRequest {
-  uint32 page_size = 1;
-  uint32 page_num = 2;
+  uint32 page_size = 1 [(buf.validate.field).uint32 = {
+    gte: 1,
+    lte: 100
+  }];
+  uint32 page_num = 2 [(buf.validate.field).uint32.gt = 0];
 }
 
 // 用户信息

@@ -25,11 +25,19 @@ func NewUserService(uc domain.UserUsecase, logger log.Logger) *UserService {
 }
 
 func (s *UserService) CreateUser(ctx context.Context, req *userv1.CreateUserRequest) (*userv1.CreateUserReply, error) {
-	user, err := s.uc.Create(ctx, &domain.User{
+	// 创建领域对象
+	domainUser := &domain.User{
 		Name:     req.Name,
 		Age:      int(req.Age),
 		TenantID: req.TenantId,
-	})
+	}
+	
+	// 执行领域层业务校验
+	if err := domainUser.Validate(); err != nil {
+		return nil, err
+	}
+	
+	user, err := s.uc.Create(ctx, domainUser)
 	if err != nil {
 		return nil, err
 	}
@@ -39,6 +47,9 @@ func (s *UserService) CreateUser(ctx context.Context, req *userv1.CreateUserRequ
 }
 
 func (s *UserService) UpdateUser(ctx context.Context, req *userv1.UpdateUserRequest) (*userv1.UpdateUserReply, error) {
+	// proto 校验已在中间件层完成，这里只处理业务逻辑
+	// 可以添加跨 RPC 的校验，如认证信息、权限检查等
+	
 	err := s.uc.Update(ctx, &domain.User{
 		ID:   req.Id,
 		Name: req.Name,
@@ -54,6 +65,8 @@ func (s *UserService) UpdateUser(ctx context.Context, req *userv1.UpdateUserRequ
 }
 
 func (s *UserService) DeleteUser(ctx context.Context, req *userv1.DeleteUserRequest) (*emptypb.Empty, error) {
+	// proto 校验已在中间件层完成，这里可以添加权限检查等业务逻辑
+	
 	err := s.uc.Delete(ctx, req.Id)
 	if err != nil {
 		return nil, err
@@ -62,6 +75,8 @@ func (s *UserService) DeleteUser(ctx context.Context, req *userv1.DeleteUserRequ
 }
 
 func (s *UserService) ListUsers(ctx context.Context, req *userv1.ListUsersRequest) (*userv1.ListUsersReply, error) {
+	// proto 校验已在中间件层完成，这里可以添加权限检查等业务逻辑
+	
 	users, total, err := s.uc.List(ctx, int32(req.PageNum), int32(req.PageSize))
 	if err != nil {
 		return nil, err
