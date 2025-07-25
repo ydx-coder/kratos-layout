@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
@@ -83,6 +84,102 @@ func (uu *UserUpdate) AddTenantID(u int64) *UserUpdate {
 	return uu
 }
 
+// SetEmail sets the "email" field.
+func (uu *UserUpdate) SetEmail(s string) *UserUpdate {
+	uu.mutation.SetEmail(s)
+	return uu
+}
+
+// SetNillableEmail sets the "email" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableEmail(s *string) *UserUpdate {
+	if s != nil {
+		uu.SetEmail(*s)
+	}
+	return uu
+}
+
+// ClearEmail clears the value of the "email" field.
+func (uu *UserUpdate) ClearEmail() *UserUpdate {
+	uu.mutation.ClearEmail()
+	return uu
+}
+
+// SetRole sets the "role" field.
+func (uu *UserUpdate) SetRole(i int32) *UserUpdate {
+	uu.mutation.ResetRole()
+	uu.mutation.SetRole(i)
+	return uu
+}
+
+// SetNillableRole sets the "role" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableRole(i *int32) *UserUpdate {
+	if i != nil {
+		uu.SetRole(*i)
+	}
+	return uu
+}
+
+// AddRole adds i to the "role" field.
+func (uu *UserUpdate) AddRole(i int32) *UserUpdate {
+	uu.mutation.AddRole(i)
+	return uu
+}
+
+// SetCreatorID sets the "creator_id" field.
+func (uu *UserUpdate) SetCreatorID(u uint64) *UserUpdate {
+	uu.mutation.ResetCreatorID()
+	uu.mutation.SetCreatorID(u)
+	return uu
+}
+
+// SetNillableCreatorID sets the "creator_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableCreatorID(u *uint64) *UserUpdate {
+	if u != nil {
+		uu.SetCreatorID(*u)
+	}
+	return uu
+}
+
+// AddCreatorID adds u to the "creator_id" field.
+func (uu *UserUpdate) AddCreatorID(u int64) *UserUpdate {
+	uu.mutation.AddCreatorID(u)
+	return uu
+}
+
+// ClearCreatorID clears the value of the "creator_id" field.
+func (uu *UserUpdate) ClearCreatorID() *UserUpdate {
+	uu.mutation.ClearCreatorID()
+	return uu
+}
+
+// SetCreatedAt sets the "created_at" field.
+func (uu *UserUpdate) SetCreatedAt(t time.Time) *UserUpdate {
+	uu.mutation.SetCreatedAt(t)
+	return uu
+}
+
+// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableCreatedAt(t *time.Time) *UserUpdate {
+	if t != nil {
+		uu.SetCreatedAt(*t)
+	}
+	return uu
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (uu *UserUpdate) SetUpdatedAt(t time.Time) *UserUpdate {
+	uu.mutation.SetUpdatedAt(t)
+	return uu
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableUpdatedAt(t *time.Time) *UserUpdate {
+	if t != nil {
+		uu.SetUpdatedAt(*t)
+	}
+	return uu
+}
+
 // Mutation returns the UserMutation object of the builder.
 func (uu *UserUpdate) Mutation() *UserMutation {
 	return uu.mutation
@@ -151,6 +248,33 @@ func (uu *UserUpdate) sqlSave(ctx context.Context) (n int, err error) {
 	}
 	if value, ok := uu.mutation.AddedTenantID(); ok {
 		_spec.AddField(user.FieldTenantID, field.TypeUint64, value)
+	}
+	if value, ok := uu.mutation.Email(); ok {
+		_spec.SetField(user.FieldEmail, field.TypeString, value)
+	}
+	if uu.mutation.EmailCleared() {
+		_spec.ClearField(user.FieldEmail, field.TypeString)
+	}
+	if value, ok := uu.mutation.Role(); ok {
+		_spec.SetField(user.FieldRole, field.TypeInt32, value)
+	}
+	if value, ok := uu.mutation.AddedRole(); ok {
+		_spec.AddField(user.FieldRole, field.TypeInt32, value)
+	}
+	if value, ok := uu.mutation.CreatorID(); ok {
+		_spec.SetField(user.FieldCreatorID, field.TypeUint64, value)
+	}
+	if value, ok := uu.mutation.AddedCreatorID(); ok {
+		_spec.AddField(user.FieldCreatorID, field.TypeUint64, value)
+	}
+	if uu.mutation.CreatorIDCleared() {
+		_spec.ClearField(user.FieldCreatorID, field.TypeUint64)
+	}
+	if value, ok := uu.mutation.CreatedAt(); ok {
+		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
+	}
+	if value, ok := uu.mutation.UpdatedAt(); ok {
+		_spec.SetField(user.FieldUpdatedAt, field.TypeTime, value)
 	}
 	if n, err = sqlgraph.UpdateNodes(ctx, uu.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -225,6 +349,102 @@ func (uuo *UserUpdateOne) SetNillableTenantID(u *uint64) *UserUpdateOne {
 // AddTenantID adds u to the "tenant_id" field.
 func (uuo *UserUpdateOne) AddTenantID(u int64) *UserUpdateOne {
 	uuo.mutation.AddTenantID(u)
+	return uuo
+}
+
+// SetEmail sets the "email" field.
+func (uuo *UserUpdateOne) SetEmail(s string) *UserUpdateOne {
+	uuo.mutation.SetEmail(s)
+	return uuo
+}
+
+// SetNillableEmail sets the "email" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableEmail(s *string) *UserUpdateOne {
+	if s != nil {
+		uuo.SetEmail(*s)
+	}
+	return uuo
+}
+
+// ClearEmail clears the value of the "email" field.
+func (uuo *UserUpdateOne) ClearEmail() *UserUpdateOne {
+	uuo.mutation.ClearEmail()
+	return uuo
+}
+
+// SetRole sets the "role" field.
+func (uuo *UserUpdateOne) SetRole(i int32) *UserUpdateOne {
+	uuo.mutation.ResetRole()
+	uuo.mutation.SetRole(i)
+	return uuo
+}
+
+// SetNillableRole sets the "role" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableRole(i *int32) *UserUpdateOne {
+	if i != nil {
+		uuo.SetRole(*i)
+	}
+	return uuo
+}
+
+// AddRole adds i to the "role" field.
+func (uuo *UserUpdateOne) AddRole(i int32) *UserUpdateOne {
+	uuo.mutation.AddRole(i)
+	return uuo
+}
+
+// SetCreatorID sets the "creator_id" field.
+func (uuo *UserUpdateOne) SetCreatorID(u uint64) *UserUpdateOne {
+	uuo.mutation.ResetCreatorID()
+	uuo.mutation.SetCreatorID(u)
+	return uuo
+}
+
+// SetNillableCreatorID sets the "creator_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableCreatorID(u *uint64) *UserUpdateOne {
+	if u != nil {
+		uuo.SetCreatorID(*u)
+	}
+	return uuo
+}
+
+// AddCreatorID adds u to the "creator_id" field.
+func (uuo *UserUpdateOne) AddCreatorID(u int64) *UserUpdateOne {
+	uuo.mutation.AddCreatorID(u)
+	return uuo
+}
+
+// ClearCreatorID clears the value of the "creator_id" field.
+func (uuo *UserUpdateOne) ClearCreatorID() *UserUpdateOne {
+	uuo.mutation.ClearCreatorID()
+	return uuo
+}
+
+// SetCreatedAt sets the "created_at" field.
+func (uuo *UserUpdateOne) SetCreatedAt(t time.Time) *UserUpdateOne {
+	uuo.mutation.SetCreatedAt(t)
+	return uuo
+}
+
+// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableCreatedAt(t *time.Time) *UserUpdateOne {
+	if t != nil {
+		uuo.SetCreatedAt(*t)
+	}
+	return uuo
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (uuo *UserUpdateOne) SetUpdatedAt(t time.Time) *UserUpdateOne {
+	uuo.mutation.SetUpdatedAt(t)
+	return uuo
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableUpdatedAt(t *time.Time) *UserUpdateOne {
+	if t != nil {
+		uuo.SetUpdatedAt(*t)
+	}
 	return uuo
 }
 
@@ -326,6 +546,33 @@ func (uuo *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) 
 	}
 	if value, ok := uuo.mutation.AddedTenantID(); ok {
 		_spec.AddField(user.FieldTenantID, field.TypeUint64, value)
+	}
+	if value, ok := uuo.mutation.Email(); ok {
+		_spec.SetField(user.FieldEmail, field.TypeString, value)
+	}
+	if uuo.mutation.EmailCleared() {
+		_spec.ClearField(user.FieldEmail, field.TypeString)
+	}
+	if value, ok := uuo.mutation.Role(); ok {
+		_spec.SetField(user.FieldRole, field.TypeInt32, value)
+	}
+	if value, ok := uuo.mutation.AddedRole(); ok {
+		_spec.AddField(user.FieldRole, field.TypeInt32, value)
+	}
+	if value, ok := uuo.mutation.CreatorID(); ok {
+		_spec.SetField(user.FieldCreatorID, field.TypeUint64, value)
+	}
+	if value, ok := uuo.mutation.AddedCreatorID(); ok {
+		_spec.AddField(user.FieldCreatorID, field.TypeUint64, value)
+	}
+	if uuo.mutation.CreatorIDCleared() {
+		_spec.ClearField(user.FieldCreatorID, field.TypeUint64)
+	}
+	if value, ok := uuo.mutation.CreatedAt(); ok {
+		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
+	}
+	if value, ok := uuo.mutation.UpdatedAt(); ok {
+		_spec.SetField(user.FieldUpdatedAt, field.TypeTime, value)
 	}
 	_node = &User{config: uuo.config}
 	_spec.Assign = _node.assignValues

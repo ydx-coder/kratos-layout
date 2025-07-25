@@ -28,35 +28,35 @@ type UserErrorReason int32
 const (
 	// 用户未找到
 	UserErrorReason_USER_NOT_FOUND UserErrorReason = 0
-	// 用户已存在
-	UserErrorReason_USER_ALREADY_EXISTS UserErrorReason = 1
-	// 无效的用户参数
-	UserErrorReason_INVALID_USER_PARAMS UserErrorReason = 2
-	// 租户ID无效
-	UserErrorReason_INVALID_TENANT_ID UserErrorReason = 3
-	// 用户名已被使用
-	UserErrorReason_USERNAME_ALREADY_TAKEN UserErrorReason = 4
-	// 年龄超出范围
-	UserErrorReason_AGE_OUT_OF_RANGE UserErrorReason = 5
+	// 用户冲突
+	UserErrorReason_USER_CONFLICT UserErrorReason = 1
+	// 用户名冲突
+	UserErrorReason_USERNAME_CONFLICT UserErrorReason = 4
+	// 邮箱冲突
+	UserErrorReason_EMAIL_CONFLICT UserErrorReason = 7
+	// 年龄不符合角色要求
+	UserErrorReason_AGE_ROLE_MISMATCH UserErrorReason = 8
+	// 用户名包含敏感词汇
+	UserErrorReason_USERNAME_SENSITIVE_WORDS UserErrorReason = 9
 )
 
 // Enum value maps for UserErrorReason.
 var (
 	UserErrorReason_name = map[int32]string{
 		0: "USER_NOT_FOUND",
-		1: "USER_ALREADY_EXISTS",
-		2: "INVALID_USER_PARAMS",
-		3: "INVALID_TENANT_ID",
-		4: "USERNAME_ALREADY_TAKEN",
-		5: "AGE_OUT_OF_RANGE",
+		1: "USER_CONFLICT",
+		4: "USERNAME_CONFLICT",
+		7: "EMAIL_CONFLICT",
+		8: "AGE_ROLE_MISMATCH",
+		9: "USERNAME_SENSITIVE_WORDS",
 	}
 	UserErrorReason_value = map[string]int32{
-		"USER_NOT_FOUND":         0,
-		"USER_ALREADY_EXISTS":    1,
-		"INVALID_USER_PARAMS":    2,
-		"INVALID_TENANT_ID":      3,
-		"USERNAME_ALREADY_TAKEN": 4,
-		"AGE_OUT_OF_RANGE":       5,
+		"USER_NOT_FOUND":           0,
+		"USER_CONFLICT":            1,
+		"USERNAME_CONFLICT":        4,
+		"EMAIL_CONFLICT":           7,
+		"AGE_ROLE_MISMATCH":        8,
+		"USERNAME_SENSITIVE_WORDS": 9,
 	}
 )
 
@@ -91,14 +91,14 @@ var File_errcodes_user_errors_proto protoreflect.FileDescriptor
 
 const file_errcodes_user_errors_proto_rawDesc = "" +
 	"\n" +
-	"\x1aerrcodes/user_errors.proto\x12\berrcodes\x1a\x13errors/errors.proto*\xcd\x02\n" +
+	"\x1aerrcodes/user_errors.proto\x12\berrcodes\x1a\x13errors/errors.proto*\xcf\x02\n" +
 	"\x0fUserErrorReason\x12*\n" +
-	"\x0eUSER_NOT_FOUND\x10\x00\x1a\x16\xa8E\x94\x03\xb2E\x0f用户不存在\x12/\n" +
-	"\x13USER_ALREADY_EXISTS\x10\x01\x1a\x16\xa8E\x99\x03\xb2E\x0f用户已存在\x125\n" +
-	"\x13INVALID_USER_PARAMS\x10\x02\x1a\x1c\xa8E\x90\x03\xb2E\x15无效的用户参数\x12/\n" +
-	"\x11INVALID_TENANT_ID\x10\x03\x1a\x18\xa8E\x90\x03\xb2E\x11无效的租户ID\x128\n" +
-	"\x16USERNAME_ALREADY_TAKEN\x10\x04\x1a\x1c\xa8E\x99\x03\xb2E\x15用户名已被使用\x125\n" +
-	"\x10AGE_OUT_OF_RANGE\x10\x05\x1a\x1f\xa8E\x90\x03\xb2E\x18年龄超出有效范围\x1a\x04\xa0E\x90\x03BCZAgithub.com/go-kratos/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
+	"\x0eUSER_NOT_FOUND\x10\x00\x1a\x16\xa8E\x94\x03\xb2E\x0f用户不存在\x12)\n" +
+	"\rUSER_CONFLICT\x10\x01\x1a\x16\xa8E\x99\x03\xb2E\x0f用户已存在\x123\n" +
+	"\x11USERNAME_CONFLICT\x10\x04\x1a\x1c\xa8E\x99\x03\xb2E\x15用户名已被使用\x12-\n" +
+	"\x0eEMAIL_CONFLICT\x10\a\x1a\x19\xa8E\x99\x03\xb2E\x12邮箱已被使用\x129\n" +
+	"\x11AGE_ROLE_MISMATCH\x10\b\x1a\"\xa8E\x90\x03\xb2E\x1b年龄不符合角色要求\x12@\n" +
+	"\x18USERNAME_SENSITIVE_WORDS\x10\t\x1a\"\xa8E\x90\x03\xb2E\x1b用户名包含敏感词汇\x1a\x04\xa0E\x90\x03BCZAgithub.com/go-kratos/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
 
 var (
 	file_errcodes_user_errors_proto_rawDescOnce sync.Once

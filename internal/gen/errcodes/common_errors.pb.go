@@ -26,25 +26,49 @@ const (
 type CommonErrorReason int32
 
 const (
-	// 未指定错误
-	CommonErrorReason_ERROR_REASON_UNSPECIFIED CommonErrorReason = 0
-	// 系统错误
-	CommonErrorReason_SYSTEM_ERROR CommonErrorReason = 1
-	// 参数验证错误
-	CommonErrorReason_INVALID_PARAMETER CommonErrorReason = 4
+	// 内部错误
+	CommonErrorReason_INTERNAL_ERROR CommonErrorReason = 0
+	// 参数错误
+	CommonErrorReason_BAD_REQUEST CommonErrorReason = 1
+	// 认证失败
+	CommonErrorReason_UNAUTHORIZED CommonErrorReason = 2
+	// 权限不足
+	CommonErrorReason_FORBIDDEN CommonErrorReason = 3
+	// 资源不存在
+	CommonErrorReason_NOT_FOUND CommonErrorReason = 4
+	// 资源冲突
+	CommonErrorReason_CONFLICT CommonErrorReason = 5
+	// 请求太多
+	CommonErrorReason_TOO_MANY_REQUEST CommonErrorReason = 6
+	// 请求超时
+	CommonErrorReason_REQUEST_TIMEOUT CommonErrorReason = 7
+	// 服务不可用
+	CommonErrorReason_SERVICE_UNAVAILABLE CommonErrorReason = 8
 )
 
 // Enum value maps for CommonErrorReason.
 var (
 	CommonErrorReason_name = map[int32]string{
-		0: "ERROR_REASON_UNSPECIFIED",
-		1: "SYSTEM_ERROR",
-		4: "INVALID_PARAMETER",
+		0: "INTERNAL_ERROR",
+		1: "BAD_REQUEST",
+		2: "UNAUTHORIZED",
+		3: "FORBIDDEN",
+		4: "NOT_FOUND",
+		5: "CONFLICT",
+		6: "TOO_MANY_REQUEST",
+		7: "REQUEST_TIMEOUT",
+		8: "SERVICE_UNAVAILABLE",
 	}
 	CommonErrorReason_value = map[string]int32{
-		"ERROR_REASON_UNSPECIFIED": 0,
-		"SYSTEM_ERROR":             1,
-		"INVALID_PARAMETER":        4,
+		"INTERNAL_ERROR":      0,
+		"BAD_REQUEST":         1,
+		"UNAUTHORIZED":        2,
+		"FORBIDDEN":           3,
+		"NOT_FOUND":           4,
+		"CONFLICT":            5,
+		"TOO_MANY_REQUEST":    6,
+		"REQUEST_TIMEOUT":     7,
+		"SERVICE_UNAVAILABLE": 8,
 	}
 )
 
@@ -79,11 +103,17 @@ var File_errcodes_common_errors_proto protoreflect.FileDescriptor
 
 const file_errcodes_common_errors_proto_rawDesc = "" +
 	"\n" +
-	"\x1cerrcodes/common_errors.proto\x12\berrcodes\x1a\x13errors/errors.proto*\xa8\x01\n" +
-	"\x11CommonErrorReason\x121\n" +
-	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x1a\x13\xa8E\xf4\x03\xb2E\f未知错误\x12+\n" +
-	"\fSYSTEM_ERROR\x10\x01\x1a\x19\xa8E\xf4\x03\xb2E\x12系统内部错误\x12-\n" +
-	"\x11INVALID_PARAMETER\x10\x04\x1a\x16\xa8E\x90\x03\xb2E\x0f无效的参数\x1a\x04\xa0E\xf4\x03BCZAgithub.com/go-kratos/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
+	"\x1cerrcodes/common_errors.proto\x12\berrcodes\x1a\x13errors/errors.proto*\xf6\x01\n" +
+	"\x11CommonErrorReason\x12\x18\n" +
+	"\x0eINTERNAL_ERROR\x10\x00\x1a\x04\xa8E\xf4\x03\x12\x15\n" +
+	"\vBAD_REQUEST\x10\x01\x1a\x04\xa8E\x90\x03\x12\x16\n" +
+	"\fUNAUTHORIZED\x10\x02\x1a\x04\xa8E\x91\x03\x12\x13\n" +
+	"\tFORBIDDEN\x10\x03\x1a\x04\xa8E\x93\x03\x12\x13\n" +
+	"\tNOT_FOUND\x10\x04\x1a\x04\xa8E\x94\x03\x12\x12\n" +
+	"\bCONFLICT\x10\x05\x1a\x04\xa8E\x99\x03\x12\x1a\n" +
+	"\x10TOO_MANY_REQUEST\x10\x06\x1a\x04\xa8E\xad\x03\x12\x19\n" +
+	"\x0fREQUEST_TIMEOUT\x10\a\x1a\x04\xa8E\x98\x03\x12\x1d\n" +
+	"\x13SERVICE_UNAVAILABLE\x10\b\x1a\x04\xa8E\xf7\x03\x1a\x04\xa0E\xf4\x03BCZAgithub.com/go-kratos/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
 
 var (
 	file_errcodes_common_errors_proto_rawDescOnce sync.Once

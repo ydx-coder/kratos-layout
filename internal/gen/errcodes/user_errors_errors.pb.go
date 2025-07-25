@@ -25,96 +25,96 @@ func ErrorUserNotFoundf(format string, args ...interface{}) *errors.Error {
 	return errors.New(404, UserErrorReason_USER_NOT_FOUND.String(), fmt.Sprintf(format, args...))
 }
 
-// 用户已存在
-func IsUserAlreadyExists(err error) bool {
+// 用户冲突
+func IsUserConflict(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == UserErrorReason_USER_ALREADY_EXISTS.String() && e.Code == 409
+	return e.Reason == UserErrorReason_USER_CONFLICT.String() && e.Code == 409
 }
 
-// 用户已存在
-func ErrorUserAlreadyExistsf(format string, args ...interface{}) *errors.Error {
-	return errors.New(409, UserErrorReason_USER_ALREADY_EXISTS.String(), fmt.Sprintf(format, args...))
+// 用户冲突
+func ErrorUserConflictf(format string, args ...interface{}) *errors.Error {
+	return errors.New(409, UserErrorReason_USER_CONFLICT.String(), fmt.Sprintf(format, args...))
 }
 
-// 无效的用户参数
-func IsInvalidUserParams(err error) bool {
+// 用户名冲突
+func IsUsernameConflict(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == UserErrorReason_INVALID_USER_PARAMS.String() && e.Code == 400
+	return e.Reason == UserErrorReason_USERNAME_CONFLICT.String() && e.Code == 409
 }
 
-// 无效的用户参数
-func ErrorInvalidUserParamsf(format string, args ...interface{}) *errors.Error {
-	return errors.New(400, UserErrorReason_INVALID_USER_PARAMS.String(), fmt.Sprintf(format, args...))
+// 用户名冲突
+func ErrorUsernameConflictf(format string, args ...interface{}) *errors.Error {
+	return errors.New(409, UserErrorReason_USERNAME_CONFLICT.String(), fmt.Sprintf(format, args...))
 }
 
-// 租户ID无效
-func IsInvalidTenantId(err error) bool {
+// 邮箱冲突
+func IsEmailConflict(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == UserErrorReason_INVALID_TENANT_ID.String() && e.Code == 400
+	return e.Reason == UserErrorReason_EMAIL_CONFLICT.String() && e.Code == 409
 }
 
-// 租户ID无效
-func ErrorInvalidTenantIdf(format string, args ...interface{}) *errors.Error {
-	return errors.New(400, UserErrorReason_INVALID_TENANT_ID.String(), fmt.Sprintf(format, args...))
+// 邮箱冲突
+func ErrorEmailConflictf(format string, args ...interface{}) *errors.Error {
+	return errors.New(409, UserErrorReason_EMAIL_CONFLICT.String(), fmt.Sprintf(format, args...))
 }
 
-// 用户名已被使用
-func IsUsernameAlreadyTaken(err error) bool {
+// 年龄不符合角色要求
+func IsAgeRoleMismatch(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == UserErrorReason_USERNAME_ALREADY_TAKEN.String() && e.Code == 409
+	return e.Reason == UserErrorReason_AGE_ROLE_MISMATCH.String() && e.Code == 400
 }
 
-// 用户名已被使用
-func ErrorUsernameAlreadyTakenf(format string, args ...interface{}) *errors.Error {
-	return errors.New(409, UserErrorReason_USERNAME_ALREADY_TAKEN.String(), fmt.Sprintf(format, args...))
+// 年龄不符合角色要求
+func ErrorAgeRoleMismatchf(format string, args ...interface{}) *errors.Error {
+	return errors.New(400, UserErrorReason_AGE_ROLE_MISMATCH.String(), fmt.Sprintf(format, args...))
 }
 
-// 年龄超出范围
-func IsAgeOutOfRange(err error) bool {
+// 用户名包含敏感词汇
+func IsUsernameSensitiveWords(err error) bool {
 	if err == nil {
 		return false
 	}
 	e := errors.FromError(err)
-	return e.Reason == UserErrorReason_AGE_OUT_OF_RANGE.String() && e.Code == 400
+	return e.Reason == UserErrorReason_USERNAME_SENSITIVE_WORDS.String() && e.Code == 400
 }
 
-// 年龄超出范围
-func ErrorAgeOutOfRangef(format string, args ...interface{}) *errors.Error {
-	return errors.New(400, UserErrorReason_AGE_OUT_OF_RANGE.String(), fmt.Sprintf(format, args...))
+// 用户名包含敏感词汇
+func ErrorUsernameSensitiveWordsf(format string, args ...interface{}) *errors.Error {
+	return errors.New(400, UserErrorReason_USERNAME_SENSITIVE_WORDS.String(), fmt.Sprintf(format, args...))
 }
 
 var (
 	// 用户未找到
 	ErrorUserNotFound *errors.Error
-	// 用户已存在
-	ErrorUserAlreadyExists *errors.Error
-	// 无效的用户参数
-	ErrorInvalidUserParams *errors.Error
-	// 租户ID无效
-	ErrorInvalidTenantId *errors.Error
-	// 用户名已被使用
-	ErrorUsernameAlreadyTaken *errors.Error
-	// 年龄超出范围
-	ErrorAgeOutOfRange *errors.Error
+	// 用户冲突
+	ErrorUserConflict *errors.Error
+	// 用户名冲突
+	ErrorUsernameConflict *errors.Error
+	// 邮箱冲突
+	ErrorEmailConflict *errors.Error
+	// 年龄不符合角色要求
+	ErrorAgeRoleMismatch *errors.Error
+	// 用户名包含敏感词汇
+	ErrorUsernameSensitiveWords *errors.Error
 )
 
 func init() {
 	ErrorUserNotFound = ErrorUserNotFoundf("用户不存在")
-	ErrorUserAlreadyExists = ErrorUserAlreadyExistsf("用户已存在")
-	ErrorInvalidUserParams = ErrorInvalidUserParamsf("无效的用户参数")
-	ErrorInvalidTenantId = ErrorInvalidTenantIdf("无效的租户ID")
-	ErrorUsernameAlreadyTaken = ErrorUsernameAlreadyTakenf("用户名已被使用")
-	ErrorAgeOutOfRange = ErrorAgeOutOfRangef("年龄超出有效范围")
+	ErrorUserConflict = ErrorUserConflictf("用户已存在")
+	ErrorUsernameConflict = ErrorUsernameConflictf("用户名已被使用")
+	ErrorEmailConflict = ErrorEmailConflictf("邮箱已被使用")
+	ErrorAgeRoleMismatch = ErrorAgeRoleMismatchf("年龄不符合角色要求")
+	ErrorUsernameSensitiveWords = ErrorUsernameSensitiveWordsf("用户名包含敏感词汇")
 }
