@@ -14,18 +14,18 @@ enum UserErrorReason {
   // 用户未找到
   USER_NOT_FOUND = 0 [(errors.code) = 404, (errors.message) = "用户不存在"];
   
-  // 用户已存在
-  USER_ALREADY_EXISTS = 1 [(errors.code) = 409, (errors.message) = "用户已存在"];
+  // 用户冲突
+  USER_CONFLICT = 1 [(errors.code) = 409, (errors.message) = "用户已存在"];
   
-  // 无效的用户参数
-  INVALID_USER_PARAMS = 2 [(errors.code) = 400, (errors.message) = "无效的用户参数"];
-  
-  // 租户ID无效
-  INVALID_TENANT_ID = 3 [(errors.code) = 400, (errors.message) = "无效的租户ID"];
-  
-  // 用户名已被使用
-  USERNAME_ALREADY_TAKEN = 4 [(errors.code) = 409, (errors.message) = "用户名已被使用"];
-  
-  // 年龄超出范围
-  AGE_OUT_OF_RANGE = 5 [(errors.code) = 400, (errors.message) = "年龄超出有效范围"];
+  // 用户名冲突
+  USERNAME_CONFLICT = 4 [(errors.code) = 409, (errors.message) = "用户名已被使用"];
+
+  // 邮箱冲突
+  EMAIL_CONFLICT = 7 [(errors.code) = 409, (errors.message) = "邮箱已被使用"];
+
+  // 年龄不符合角色要求
+  AGE_ROLE_MISMATCH = 8 [(errors.code) = 400, (errors.message) = "年龄不符合角色要求"];
+
+  // 用户名包含敏感词汇
+  USERNAME_SENSITIVE_WORDS = 9 [(errors.code) = 400, (errors.message) = "用户名包含敏感词汇"];
 }

@@ -38,20 +38,45 @@ service User {
   }
 }
 
+// 用户角色枚举
+enum UserRole {
+  USER_ROLE_UNSPECIFIED = 0;
+  USER_ROLE_USER = 1;        // 普通用户
+  USER_ROLE_ADMIN = 2;       // 管理员
+  USER_ROLE_SUPER_ADMIN = 3; // 超级管理员
+}
+
 // 创建用户请求
 message CreateUserRequest {
+  // 用户名：支持中文、英文字母
   string name = 1 [(buf.validate.field).string = {
     min_len: 1,
     max_len: 50,
-    pattern: "^[\\u4e00-\\u9fa5a-zA-Z]+$"
+    pattern: "^[\\u4e00-\\u9fa5a-zA-Z\\s]+$"
   }];
+
+  // 年龄：1-150岁
   int32 age = 2 [(buf.validate.field).int32 = {
     gte: 1,
     lte: 150
   }];
+
+  // 租户ID：必须大于0
   uint64 tenant_id = 3 [(buf.validate.field).uint64 = {
     gt: 0,
     lte: 999999
+  }];
+
+  // 邮箱：可选字段，如果提供则必须符合邮箱格式
+  optional string email = 4 [(buf.validate.field).string = {
+    pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  }, (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED];
+
+
+  // 用户角色：默认为普通用户
+  UserRole role = 6 [(buf.validate.field).enum = {
+    defined_only: true,
+    not_in: [0] // 不允许未指定状态
   }];
 }
 
@@ -62,16 +87,28 @@ message CreateUserReply {
 
 // 更新用户请求
 message UpdateUserRequest {
+  // 用户ID：必须大于0
   uint64 id = 1 [(buf.validate.field).uint64.gt = 0];
-  string name = 2 [(buf.validate.field).string = {
+
+  // 用户名：支持中文、英文字母
+  optional string name = 2 [(buf.validate.field).string = {
     min_len: 1,
     max_len: 50,
-    pattern: "^[\\u4e00-\\u9fa5a-zA-Z]+$"
-  }];
-  int32 age = 3 [(buf.validate.field).int32 = {
+    pattern: "^[\\u4e00-\\u9fa5a-zA-Z\\s]+$"
+  }, (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED];
+
+  // 年龄：1-150岁
+  optional int32 age = 3 [(buf.validate.field).int32 = {
     gte: 1,
     lte: 150
-  }];
+  }, (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED];
+
+  // 邮箱：可选字段
+  optional string email = 4 [(buf.validate.field).string = {
+    pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  }, (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED];
+
+
 }
 
 // 更新用户响应
@@ -99,6 +136,10 @@ message UserInfo {
   string name = 2;
   int32 age = 3;
   uint64 tenant_id = 4;
+  string email = 5;
+  UserRole role = 7;
+  int64 created_at = 9;    // 创建时间（Unix时间戳）
+  int64 updated_at = 10;   // 更新时间（Unix时间戳）
 }
 
 // 用户列表响应

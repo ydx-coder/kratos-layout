@@ -8,15 +8,24 @@ option go_package = "github.com/go-kratos/kratos-layout/internal/gen/errcodes;er
 
 // CommonErrorReason 定义通用错误码
 enum CommonErrorReason {
-  // 设置错误码前缀
   option (errors.default_code) = 500;
 
-  // 未指定错误
-  ERROR_REASON_UNSPECIFIED = 0 [(errors.code) = 500, (errors.message) = "未知错误"];
-  
-  // 系统错误
-  SYSTEM_ERROR = 1 [(errors.code) = 500, (errors.message) = "系统内部错误"];
-  
-  // 参数验证错误
-  INVALID_PARAMETER = 4 [(errors.code) = 400, (errors.message) = "无效的参数"];
+  // 内部错误
+  INTERNAL_ERROR = 0 [(errors.code) = 500];
+  // 参数错误
+  BAD_REQUEST = 1 [(errors.code) = 400];
+  // 认证失败
+  UNAUTHORIZED = 2 [(errors.code) = 401];
+  // 权限不足
+  FORBIDDEN = 3 [(errors.code) = 403];
+  // 资源不存在
+  NOT_FOUND = 4 [(errors.code) = 404];
+  // 资源冲突
+  CONFLICT = 5 [(errors.code) = 409];
+  // 请求太多
+  TOO_MANY_REQUEST = 6 [(errors.code) = 429];
+  // 请求超时
+  REQUEST_TIMEOUT = 7 [(errors.code) = 408];
+  // 服务不可用
+  SERVICE_UNAVAILABLE = 8 [(errors.code) = 503];
 }
