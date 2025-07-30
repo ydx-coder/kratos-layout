@@ -15,6 +15,11 @@ var (
 		{Name: "age", Type: field.TypeInt},
 		{Name: "name", Type: field.TypeString, Default: "unknown"},
 		{Name: "tenant_id", Type: field.TypeUint64},
+		{Name: "email", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "role", Type: field.TypeInt32, Default: 1},
+		{Name: "creator_id", Type: field.TypeUint64, Nullable: true},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
 	}
 	// UserTable holds the schema information for the "user" table.
 	UserTable = &schema.Table{

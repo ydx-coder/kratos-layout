@@ -58,6 +58,7 @@ paths:
             parameters:
                 - name: id
                   in: path
+                  description: 用户ID：必须大于0
                   required: true
                   schema:
                     type: string
@@ -102,11 +103,21 @@ components:
             properties:
                 name:
                     type: string
+                    description: 用户名：支持中文、英文字母
                 age:
                     type: integer
+                    description: 年龄：1-150岁
                     format: int32
                 tenantId:
                     type: string
+                    description: 租户ID：必须大于0
+                email:
+                    type: string
+                    description: 邮箱：可选字段，如果提供则必须符合邮箱格式
+                role:
+                    type: integer
+                    description: 用户角色：默认为普通用户
+                    format: enum
             description: 创建用户请求
         user.v1.ListUsersReply:
             type: object
@@ -130,11 +141,17 @@ components:
             properties:
                 id:
                     type: string
+                    description: 用户ID：必须大于0
                 name:
                     type: string
+                    description: 用户名：支持中文、英文字母
                 age:
                     type: integer
+                    description: 年龄：1-150岁
                     format: int32
+                email:
+                    type: string
+                    description: 邮箱：可选字段
             description: 更新用户请求
         user.v1.UserInfo:
             type: object
@@ -147,6 +164,15 @@ components:
                     type: integer
                     format: int32
                 tenantId:
+                    type: string
+                email:
+                    type: string
+                role:
+                    type: integer
+                    format: enum
+                createdAt:
+                    type: string
+                updatedAt:
                     type: string
             description: 用户信息
 tags:

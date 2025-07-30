@@ -24,6 +24,7 @@ init:
 	go install github.com/go-kratos/kratos/cmd/protoc-gen-go-http/v2@latest
 	go install github.com/google/gnostic/cmd/protoc-gen-openapi@latest
 	go install github.com/google/wire/cmd/wire@latest
+	go install gitea.sweet7.com/cmd/protoc-gen-go-kerrors@latest
 
 .PHONY: config
 # generate internal proto
@@ -33,9 +34,18 @@ config:
  	       --go_out=paths=source_relative:./internal \
 	       $(INTERNAL_PROTO_FILES)
 
+.PHONY: errors
+# generate error codes
+errors:
+	protoc --proto_path=./protos \
+	       --proto_path=./third_party \
+	       --go_out=paths=source_relative:./internal/gen \
+	       --go-kerrors_out=paths=source_relative:./internal/gen \
+	       ./protos/errcodes/*.proto
+
 .PHONY: api
 # generate api proto
-api:
+api: errors
 	protoc --proto_path=./api \
 	       --proto_path=./third_party \
  	       --go_out=paths=source_relative:./internal/gen/api \
