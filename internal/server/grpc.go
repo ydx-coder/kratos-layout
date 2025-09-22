@@ -1,10 +1,10 @@
 package server
 
 import (
-	userv1 "github.com/go-kratos/kratos-layout/internal/gen/api/user/v1"
-	"github.com/go-kratos/kratos-layout/internal/conf"
-	"github.com/go-kratos/kratos-layout/internal/service"
-	"github.com/go-kratos/kratos-layout/internal/utils"
+	userv1 "github.com/julibits/kratos-layout/internal/gen/api/user/v1"
+	"github.com/julibits/kratos-layout/internal/conf"
+	"github.com/julibits/kratos-layout/internal/service"
+	"github.com/julibits/kratos-layout/internal/utils"
 
 	"github.com/go-kratos/kratos/contrib/middleware/validate/v2"
 	"github.com/go-kratos/kratos/v2/log"

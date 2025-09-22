@@ -24,7 +24,7 @@ make errors
 
 ### ✅ 引用规范（统一别名 ）
 ```go
-import ec "github.com/go-kratos/kratos-layout/internal/gen/errcodes" // 统一使用 ec (error code)
+import ec "github.com/julibits/kratos-layout/internal/gen/errcodes" // 统一使用 ec (error code)
 ```
 
 ### ✅ 三种生成函数类型

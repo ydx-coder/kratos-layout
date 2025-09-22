@@ -5,7 +5,7 @@ import (
 
 	"github.com/go-kratos/kratos/v2/metadata"
 	"github.com/spf13/cast"
-	userutil "repo.sweet7.com/backend/goutil.git/userutil"
+	userutil "github.com/julibits/goutil/userutil"
 )
 
 const (
@@ -16,11 +16,11 @@ func GetUserIDFromMeta(ctx context.Context) string {
 	return userutil.GetUserID(ctx)
 }
 
-func GetTenantIDFromMeta(ctx context.Context) uint64 {
+func GetTenantIDFromMeta(ctx context.Context) string {
 	md, ok := metadata.FromServerContext(ctx)
 	if !ok {
-		return 0
+		return ""
 	}
 	tenantID := md.Get(TENANT_ID_HEADER)
-	return cast.ToUint64(tenantID)
+	return cast.ToString(tenantID)
 }

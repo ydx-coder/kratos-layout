@@ -6,11 +6,11 @@
 package main
 
 import (
-	"github.com/go-kratos/kratos-layout/internal/biz"
-	"github.com/go-kratos/kratos-layout/internal/conf"
-	"github.com/go-kratos/kratos-layout/internal/data"
-	"github.com/go-kratos/kratos-layout/internal/server"
-	"github.com/go-kratos/kratos-layout/internal/service"
+	"github.com/julibits/kratos-layout/internal/biz"
+	"github.com/julibits/kratos-layout/internal/conf"
+	"github.com/julibits/kratos-layout/internal/data"
+	"github.com/julibits/kratos-layout/internal/server"
+	"github.com/julibits/kratos-layout/internal/service"
 
 	"github.com/go-kratos/kratos/v2"
 	"github.com/go-kratos/kratos/v2/log"

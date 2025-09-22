@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/go-kratos/kratos-layout/internal/domain"
-	ec "github.com/go-kratos/kratos-layout/internal/gen/errcodes"
+	"github.com/julibits/kratos-layout/internal/domain"
+	ec "github.com/julibits/kratos-layout/internal/gen/errcodes"
 	"github.com/go-kratos/kratos/v2/log"
 )
 

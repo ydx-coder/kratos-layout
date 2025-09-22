@@ -3,17 +3,18 @@ package data
 import (
 	"context"
 	"fmt"
-
-	"github.com/go-kratos/kratos-layout/internal/conf"
-	"github.com/go-kratos/kratos-layout/internal/utils"
+	"time"
 
 	"ariga.io/sqlcomment"
+	"github.com/julibits/kratos-layout/internal/conf"
+	"github.com/julibits/kratos-layout/internal/utils"
+
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/google/wire"
 
-	"github.com/go-kratos/kratos-layout/internal/gen/database/ent"
+	"github.com/julibits/kratos-layout/internal/gen/database/ent"
 
 	_ "github.com/lib/pq"
 )
@@ -43,8 +44,7 @@ func NewData(entClient *ent.Client, logger log.Logger) (*Data, func(), error) {
 
 func NewEntClient(drv dialect.Driver, config *conf.Data) *ent.Client {
 	client := ent.NewClient(ent.Driver(drv))
-
-	if config.TenantEnabled {
+	if config.TenantMode == utils.TenantModeLogical.String() {
 		client.Intercept(utils.TenantInterceptor())
 		client.Use(utils.TenantHook())
 	}
@@ -62,15 +62,25 @@ func NewDriver(config *conf.Data, logger log.Logger) dialect.Driver {
 	}
 
 	l := log.NewHelper(log.With(logger, "module", "sql"))
-	var logDb dialect.Driver = db
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
+	defer cancel()
+	if err := db.DB().PingContext(ctx); err != nil {
+		l.Fatalf("failed opening connection to db: %v", err)
+	}
+
+	var drv dialect.Driver = db
+	if config.TenantMode == utils.TenantModeRLS.String() {
+		drv = utils.NewTenantDriver(drv)
+	}
 	if config.RunMode != conf.RunMode_PROD {
-		logDb = dialect.DebugWithContext(
-			db,
+		drv = dialect.DebugWithContext(
+			drv,
 			func(ctx context.Context, v ...any) {
 				l.WithContext(ctx).Info(v)
 			})
 	}
-	drv := sqlcomment.NewDriver(logDb,
+
+	drv = sqlcomment.NewDriver(drv,
 		sqlcomment.WithTagger(
 			// set trace_id in comment
 			utils.TraceIDCommenter{},
@@ -80,9 +90,6 @@ func NewDriver(config *conf.Data, logger log.Logger) dialect.Driver {
 		}),
 	)
 
-	if err := db.DB().Ping(); err != nil {
-		l.Fatalf("failed opening connection to db: %v", err)
-	}
 	return drv
 }
 

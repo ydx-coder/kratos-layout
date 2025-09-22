@@ -1,7 +1,7 @@
 syntax = "proto3";
 package kratos.api;
 
-option go_package = "github.com/go-kratos/kratos-layout/internal/conf;conf";
+option go_package = "github.com/julibits/kratos-layout/internal/conf;conf";
 
 import "google/protobuf/duration.proto";
 
@@ -57,7 +57,7 @@ message Data {
   Database database = 2;
   Redis redis = 3;
   // 是否开启多租户
-  bool tenant_enabled = 4;
+  string tenant_mode = 4;
   // 低代码配置
   message DjConfig {
     // 指定分页size最大值

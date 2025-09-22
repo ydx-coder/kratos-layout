@@ -4,9 +4,9 @@ import (
 	"flag"
 	"os"
 
-	"github.com/go-kratos/kratos-layout/internal/conf"
-	"github.com/go-kratos/kratos-layout/internal/server"
-	"github.com/go-kratos/kratos-layout/internal/utils"
+	"github.com/julibits/kratos-layout/internal/conf"
+	"github.com/julibits/kratos-layout/internal/server"
+	"github.com/julibits/kratos-layout/internal/utils"
 
 	"github.com/go-kratos/kratos/v2"
 	"github.com/go-kratos/kratos/v2/config"

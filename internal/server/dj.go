@@ -2,11 +2,11 @@ package server
 
 import (
 	"entgo.io/ent/dialect"
-	"github.com/go-kratos/kratos-layout/internal/conf"
+	"github.com/julibits/kratos-layout/internal/conf"
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/go-kratos/kratos/v2/transport/grpc"
 	"github.com/go-kratos/kratos/v2/transport/http"
-	dj "repo.sweet7.com/backend/lowcode.git/export"
+	dj "github.com/julibits/lowcode/export"
 )
 
 type DJ struct{}
@@ -26,7 +26,7 @@ func NewDJServer(c *conf.Data, drv dialect.Driver, httpSrv *http.Server, grpcSrv
 		logger, drv, dj.WithMode(migrateMode),
 		dj.WithMaxPageSize(c.DjConfig.MaxPageSize),
 		dj.WithSpecificFieldsRequired(c.DjConfig.SpecificFieldsRequired),
-		dj.WithTenantEnabled(c.TenantEnabled)); err != nil {
+		dj.WithTenantMode(dj.TenantMode(c.TenantMode))); err != nil {
 		panic(err)
 	}
 	return &DJ{}

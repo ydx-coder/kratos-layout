@@ -4,7 +4,7 @@ package errcodes;
 
 import "errors/errors.proto";
 
-option go_package = "github.com/go-kratos/kratos-layout/internal/gen/errcodes;errcodes";
+option go_package = "github.com/julibits/kratos-layout/internal/gen/errcodes;errcodes";
 
 // UserErrorReason 定义用户服务相关错误码
 enum UserErrorReason {

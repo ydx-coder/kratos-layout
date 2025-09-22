@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/go-kratos/kratos-layout/internal/domain"
-	"github.com/go-kratos/kratos-layout/internal/gen/database/ent"
-	"github.com/go-kratos/kratos-layout/internal/gen/database/ent/user"
-	ec "github.com/go-kratos/kratos-layout/internal/gen/errcodes"
+	"github.com/julibits/kratos-layout/internal/domain"
+	"github.com/julibits/kratos-layout/internal/gen/database/ent"
+	"github.com/julibits/kratos-layout/internal/gen/database/ent/user"
+	ec "github.com/julibits/kratos-layout/internal/gen/errcodes"
 	"github.com/go-kratos/kratos/v2/log"
 )
 

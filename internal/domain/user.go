@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	ec "github.com/go-kratos/kratos-layout/internal/gen/errcodes"
+	ec "github.com/julibits/kratos-layout/internal/gen/errcodes"
 )
 
 // UserRole 用户角色枚举

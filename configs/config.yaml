@@ -1,10 +1,10 @@
 server:
   http:
     addr: 0.0.0.0:8000
-    timeout: 1s
+    timeout: 10s
   grpc:
     addr: 0.0.0.0:9000
-    timeout: 1s
+    timeout: 10s
 data:
   # 服务运行模式: DEV,PROD
   run_mode: DEV
@@ -12,7 +12,7 @@ data:
     #driver: mysql
     #source: root:root@tcp(127.0.0.1:3306)/test?parseTime=True&loc=Local
     driver: postgres
-    source: host=127.0.0.1 port=5432 user=lowcode password=lowcode dbname=test sslmode=disable
+    source: postgres://ydx_dev:Yaodexiong_dev@sass-dev.rwlb.rds.aliyuncs.com:5432/ydx_test?search_path=public&sslmode=disable&app.current_tenant=00000000-0000-0000-0000-000000000000
   redis:
     addr: 127.0.0.1:6379
     read_timeout: 0.2s
@@ -25,5 +25,5 @@ data:
     specific_fields_required: false
     # schema migrate mode: DISABLED, UNLIMITED, APPEND
     migrate_mode: UNLIMITED
-  # 是否启用多租户
-  tenant_enabled: true
+  # 租户模式: rls|logical|disabled
+  tenant_mode: rls

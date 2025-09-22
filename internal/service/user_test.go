@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-kratos/kratos-layout/internal/domain"
-	userv1 "github.com/go-kratos/kratos-layout/internal/gen/api/user/v1"
+	"github.com/julibits/kratos-layout/internal/domain"
+	userv1 "github.com/julibits/kratos-layout/internal/gen/api/user/v1"
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
