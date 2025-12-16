@@ -14,6 +14,7 @@ import (
 	"github.com/go-kratos/kratos/v2/transport/grpc"
 	trangrpc "github.com/go-kratos/kratos/v2/transport/grpc"
 	"github.com/go-kratos/kratos/v2/transport/http"
+	"github.com/julibits/goutil/metautil"
 	"go.opencensus.io/trace"
 )
 
@@ -95,7 +96,7 @@ func TraceServer() middleware.Middleware {
 
 // meta middleware: 设置metadata 默认前缀
 func MetaServer() middleware.Middleware {
-	return metadata.Server(metadata.WithPropagatedPrefix(IstioPrefix, TENANT_ID_HEADER))
+	return metadata.Server(metadata.WithPropagatedPrefix(IstioPrefix))
 }
 
 // sql 注解里添加trace_id
@@ -112,14 +113,16 @@ func (tr TraceIDCommenter) Tag(ctx context.Context) sqlcomment.Tags {
 // UserID returns a userid valuer.
 func UserID() log.Valuer {
 	return func(ctx context.Context) any {
-		return GetUserIDFromMeta(ctx)
+		uid, _ := metautil.UserFromContext(ctx)
+		return uid
 	}
 }
 
 // TenantID returns a tenantid valuer.
 func TenantID() log.Valuer {
 	return func(ctx context.Context) any {
-		return GetTenantIDFromMeta(ctx)
+		tid, _ := metautil.TenantFromContext(ctx)
+		return tid
 	}
 }
 

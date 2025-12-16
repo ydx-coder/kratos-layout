@@ -1,8 +1,8 @@
 package server
 
 import (
-	userv1 "github.com/julibits/kratos-layout/internal/gen/api/user/v1"
 	"github.com/julibits/kratos-layout/internal/conf"
+	userv1 "github.com/julibits/kratos-layout/internal/gen/api/user/v1"
 	"github.com/julibits/kratos-layout/internal/service"
 	"github.com/julibits/kratos-layout/internal/utils"
 

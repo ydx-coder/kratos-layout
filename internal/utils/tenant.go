@@ -5,11 +5,13 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/julibits/kratos-layout/internal/gen/database/ent/intercept"
+	ec "github.com/julibits/kratos-layout/internal/gen/errcodes"
+
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
-	"github.com/julibits/kratos-layout/internal/gen/database/ent/intercept"
-	ec "github.com/julibits/kratos-layout/internal/gen/errcodes"
+	meta "github.com/julibits/goutil/metautil"
 	dj "github.com/julibits/lowcode/export"
 )
 
@@ -25,32 +27,11 @@ func (t TenantMode) String() string {
 	return string(t)
 }
 
-// 定义租户ID的context key
-type tenantKey struct{}
-
-// 设置租户ID到context
-func WithTenant(ctx context.Context, tenantID string) context.Context {
-	return context.WithValue(ctx, tenantKey{}, tenantID)
-}
-
-// 从context获取租户ID
-func TenantFromContext(ctx context.Context) (string, error) {
-	tid, ok := ctx.Value(tenantKey{}).(string)
-	if !ok {
-		tid = GetTenantIDFromMeta(ctx)
-		if len(tid) == 0 {
-			// 如果没有租户ID,返回错误
-			return "", ec.ErrorBadRequestf("tenant_id not found")
-		}
-	}
-	return tid, nil
-}
-
 // 多租户拦截器
 func TenantInterceptor() ent.Interceptor {
 	return intercept.TraverseFunc(func(ctx context.Context, q intercept.Query) error {
 		// Apply a predicate/filter to all queries.
-		tenantID, err := TenantFromContext(ctx)
+		tenantID, err := meta.TenantFromContext(ctx)
 		if err != nil {
 			return err
 		}
@@ -63,7 +44,7 @@ func TenantInterceptor() ent.Interceptor {
 func TenantHook() ent.Hook {
 	return func(next ent.Mutator) ent.Mutator {
 		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-			tenantID, err := TenantFromContext(ctx)
+			tenantID, err := meta.TenantFromContext(ctx)
 			if err != nil {
 				return nil, err
 			}
@@ -249,13 +230,15 @@ func tenantDrvCtx(ctx context.Context) (context.Context, error) {
 		return ctx, nil
 	}
 
-	tenantID, err := TenantFromContext(ctx)
-	if err != nil {
+	tenantID, err := meta.TenantFromContext(ctx)
+	if err != nil || len(tenantID) == 0 {
 		return nil, ec.ErrorBadRequestf("tenant_id not found")
 	}
-	if len(tenantID) == 0 {
-		return ctx, nil
-	}
+	/*
+		if len(tenantID) == 0 {
+			return ctx, nil
+		}
+	*/
 	ctx = sql.WithVar(ctx, "app.current_tenant", tenantID)
 	return ctx, nil
 }
@@ -265,4 +248,6 @@ func isDDL(query string) bool {
 	query = strings.ToLower(query)
 	return strings.Contains(query, "current_setting(") ||
 		strings.Contains(query, "current_timestamp")
+	//return strings.Contains(query, "current_setting(") ||
+	//strings.Contains(query, "current_timestamp") || strings.Contains(query, "current_tenant_id()")
 }

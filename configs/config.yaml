@@ -12,7 +12,7 @@ data:
     #driver: mysql
     #source: root:root@tcp(127.0.0.1:3306)/test?parseTime=True&loc=Local
     driver: postgres
-    source: postgres://ydx_dev:Yaodexiong_dev@sass-dev.rwlb.rds.aliyuncs.com:5432/ydx_test?search_path=public&sslmode=disable&app.current_tenant=00000000-0000-0000-0000-000000000000
+    source: postgres://ydx_dev:Yaodexiong_dev@sass-dev.rwlb.rds.aliyuncs.com:5432/ydx_test?search_path=public&sslmode=disable&app.current_tenant=1111
   redis:
     addr: 127.0.0.1:6379
     read_timeout: 0.2s

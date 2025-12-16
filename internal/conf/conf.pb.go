@@ -654,7 +654,7 @@ const file_conf_conf_proto_rawDesc = "" +
 	"\bDISABLED\x10\x00\x12\n" +
 	"\n" +
 	"\x06APPEND\x10\x01\x12\r\n" +
-	"\tUNLIMITED\x10\x02B7Z5github.com/julibits/kratos-layout/internal/conf;confb\x06proto3"
+	"\tUNLIMITED\x10\x02B6Z4github.com/julibits/kratos-layout/internal/conf;confb\x06proto3"
 
 var (
 	file_conf_conf_proto_rawDescOnce sync.Once

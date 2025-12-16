@@ -38,7 +38,7 @@ func NewGrpcCli(ctx context.Context, url string, opts ...ktgrpc.ClientOption) (*
 		ktgrpc.WithTimeout(100*time.Second),
 		ktgrpc.WithMiddleware(
 			recovery.Recovery(),
-			metadata.Client(metadata.WithPropagatedPrefix(IstioPrefix, TENANT_ID_HEADER)),
+			metadata.Client(metadata.WithPropagatedPrefix(IstioPrefix)),
 			LogClient(GetLogger()),
 		),
 		/*
@@ -63,7 +63,7 @@ func NewHtpCli(ctx context.Context, url string, opts ...kthttp.ClientOption) (*k
 		kthttp.WithTimeout(100*time.Second),
 		kthttp.WithMiddleware(
 			recovery.Recovery(),
-			metadata.Client(metadata.WithPropagatedPrefix(IstioPrefix, TENANT_ID_HEADER)),
+			metadata.Client(metadata.WithPropagatedPrefix(IstioPrefix)),
 			LogClient(GetLogger()),
 		),
 	)

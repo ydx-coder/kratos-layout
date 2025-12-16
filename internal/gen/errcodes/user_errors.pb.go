@@ -98,7 +98,7 @@ const file_errcodes_user_errors_proto_rawDesc = "" +
 	"\x11USERNAME_CONFLICT\x10\x04\x1a\x1c\xa8E\x99\x03\xb2E\x15用户名已被使用\x12-\n" +
 	"\x0eEMAIL_CONFLICT\x10\a\x1a\x19\xa8E\x99\x03\xb2E\x12邮箱已被使用\x129\n" +
 	"\x11AGE_ROLE_MISMATCH\x10\b\x1a\"\xa8E\x90\x03\xb2E\x1b年龄不符合角色要求\x12@\n" +
-	"\x18USERNAME_SENSITIVE_WORDS\x10\t\x1a\"\xa8E\x90\x03\xb2E\x1b用户名包含敏感词汇\x1a\x04\xa0E\x90\x03BCZAgithub.com/julibits/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
+	"\x18USERNAME_SENSITIVE_WORDS\x10\t\x1a\"\xa8E\x90\x03\xb2E\x1b用户名包含敏感词汇\x1a\x04\xa0E\x90\x03BBZ@github.com/julibits/kratos-layout/internal/gen/errcodes;errcodesb\x06proto3"
 
 var (
 	file_errcodes_user_errors_proto_rawDescOnce sync.Once
