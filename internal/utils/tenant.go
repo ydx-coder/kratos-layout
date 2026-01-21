@@ -239,6 +239,7 @@ func tenantDrvCtx(ctx context.Context) (context.Context, error) {
 			return ctx, nil
 		}
 	*/
+	ctx = sql.WithVar(ctx, "timezone", "Asia/Shanghai")
 	ctx = sql.WithVar(ctx, "app.current_tenant", tenantID)
 	return ctx, nil
 }
@@ -247,7 +248,9 @@ func tenantDrvCtx(ctx context.Context) (context.Context, error) {
 func isDDL(query string) bool {
 	query = strings.ToLower(query)
 	return strings.Contains(query, "current_setting(") ||
-		strings.Contains(query, "current_timestamp")
+		strings.Contains(query, "current_timestamp") ||
+		strings.Contains(query, "current_tenant_id()")
+
 	//return strings.Contains(query, "current_setting(") ||
 	//strings.Contains(query, "current_timestamp") || strings.Contains(query, "current_tenant_id()")
 }

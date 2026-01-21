@@ -50,7 +50,11 @@ func LogServer(logger log.Logger) middleware.Middleware {
 				kind = info.Kind().String()
 				operation = info.Operation()
 			}
-			reply, err = handler(ctx, req)
+
+			// 检查 tenant-id 是否存在，如果存在则执行 handler
+			if err = checkTenantID(ctx); err == nil {
+				reply, err = handler(ctx, req)
+			}
 			se := errors.FromError(err)
 			s := Status{}
 			if se != nil {
