@@ -12,7 +12,7 @@ require (
 	github.com/google/wire v0.7.0
 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
 	github.com/julibits/goutil v0.0.20
-	github.com/julibits/lowcode v1.2.59
+	github.com/julibits/lowcode v1.2.61
 	github.com/lib/pq v1.10.9
 	github.com/rs/zerolog v1.34.0
 	github.com/stretchr/testify v1.11.1
@@ -24,7 +24,7 @@ require (
 )
 
 require (
-	ariga.io/atlas v0.36.1 // indirect
+	ariga.io/atlas v0.36.2-0.20250730182955-2c6300d0a3e1 // indirect
 	buf.build/go/protovalidate v0.14.0 // indirect
 	cel.dev/expr v0.24.0 // indirect
 	contrib.go.opencensus.io/exporter/ocagent v0.7.0 // indirect
@@ -126,7 +126,7 @@ require (
 	stathat.com/c/consistent v1.0.0 // indirect
 )
 
-// replace entgo.io/ent => codeup.aliyun.com/5feaa374c9b6991721d6af81/thirdpary/ent.git v1.14.5
+replace entgo.io/ent => github.com/julibits/ent v1.14.5
 
 // replace github.com/julibits/lowcode => ../../lowcode
 
